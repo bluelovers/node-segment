@@ -1,7 +1,7 @@
 import { isMainThread, parentPort, threadId, Worker, workerData } from 'worker_threads';
 import ProjectConfig from '../project.config';
 import path from "upath2";
-import { parseLine as parseLineSegment } from '@novel-segment/loaders/segment/index';
+import { parseLine as parseLineSegment } from '@novel-segment/loaders/segment';
 import UString from 'uni-string';
 import { getCjkName, zhDictCompare } from '@novel-segment/util';
 import { slugify as slugifyTr } from 'transliteration';
