@@ -4,7 +4,7 @@ const tslib_1 = require("tslib");
 const worker_threads_1 = require("worker_threads");
 const project_config_1 = tslib_1.__importDefault(require("../project.config"));
 const upath2_1 = tslib_1.__importDefault(require("upath2"));
-const index_1 = require("@novel-segment/loaders/segment/index");
+const segment_1 = require("@novel-segment/loaders/segment");
 const uni_string_1 = tslib_1.__importDefault(require("uni-string"));
 const util_1 = require("@novel-segment/util");
 const transliteration_1 = require("transliteration");
@@ -119,7 +119,7 @@ if (worker_threads_1.isMainThread) {
                 let list = [];
                 while (line = liner.next()) {
                     let s = line.toString();
-                    let data = (0, index_1.parseLine)(s);
+                    let data = (0, segment_1.parseLine)(s);
                     let [w, p, f] = data;
                     let cur = {
                         // @ts-ignore
@@ -174,7 +174,7 @@ else {
     while (line = liner.next()) {
         //console.log('Line ' + lineNumber + ': ' + line.toString('ascii'));
         let index = lineNumber++;
-        let data = (0, index_1.parseLine)(line.toString());
+        let data = (0, segment_1.parseLine)(line.toString());
         let cur = {
             data,
             line,
