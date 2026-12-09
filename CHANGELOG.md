@@ -3,6 +3,31 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.7.128](https://github.com/bluelovers/ws-segment/compare/novel-segment@2.7.127...novel-segment@2.7.128) (2026-12-09)
+
+
+
+### 📦　Code Refactoring
+
+* **core:** 優化 TypeScript 導入方式與調整編譯配置 ([f0f6705](https://github.com/bluelovers/ws-segment/commit/f0f67054ae7c01ef154fbeffdab08b191882bbae))
+
+
+### 🛠　Build System
+
+* update build ([cd8baba](https://github.com/bluelovers/ws-segment/commit/cd8baba6f720ee34bc1a57fba214d509c47a25e1))
+
+
+### ♻️　Chores
+
+* sync version ([f1a2d30](https://github.com/bluelovers/ws-segment/commit/f1a2d30b653ec827df813e005fa3e32012852596))
+* **deps:** 更新依賴項版本與新增測試指令 ([d10d5de](https://github.com/bluelovers/ws-segment/commit/d10d5ded6dec116d46ec0c87a882af8d6fcdd9f2))
+
+
+### 🔖　Miscellaneous
+
+* . ([a5c4520](https://github.com/bluelovers/ws-segment/commit/a5c45208dd6a3c0c25d21d227694469be4a45269))
+
+
 ## [2.7.127](https://github.com/bluelovers/ws-segment/compare/novel-segment@2.7.126...novel-segment@2.7.127) (2026-11-23)
 
 
