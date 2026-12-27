@@ -2,23 +2,17 @@
  * Created by user on 2018/4/17/017.
  */
 
-import { crlf } from 'crlf-normalize';
-import * as FastGlob from '@bluelovers/fast-glob';
 import * as path from 'path';
 import * as fs from 'fs-extra';
 import Promise = require('bluebird');
 import { IOptionsSegment, Segment } from '../../lib/Segment';
 import { useDefault, getDefaultModList } from '../../lib';
-import { debug_token } from '../../lib/util';
 import ProjectConfig from '../../project.config';
-import { TableDict } from '@novel-segment/table-dict';
 import * as util from 'util';
 import { useDefaultBlacklistDict, useDefaultSynonymDict } from '../../lib/defaults/dict';
 import { EnumDictDatabase } from '@novel-segment/types';
 
 util.inspect.defaultOptions.colors = true;
-
-
 
 export function createSegment(useCache: boolean = true, optionsSegment?: IOptionsSegment)
 {

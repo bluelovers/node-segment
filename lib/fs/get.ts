@@ -8,7 +8,7 @@
  * Created by user on 2018/4/13/013.
  */
 
-import * as FastGlob from '@bluelovers/fast-glob';
+import { globSync, type Options as IGlobOptions } from 'fast-glob';
 import * as path from 'path';
 import * as fs from 'fs';
 
@@ -134,7 +134,7 @@ export function searchGlobSync(file: string, options: IOptions): string[]
 export function _searchGlobSync(file, options: IOptions, cwd?: string): string[]
 {
 	// 設定 FastGlob 選項 / Configure FastGlob options
-	let glob_options: FastGlob.Options = {
+	let glob_options: IGlobOptions = {
 		// 標記目錄 / Mark directories
 		markDirectories: true,
 		// 確保結果唯一 / Ensure unique results
@@ -165,7 +165,7 @@ export function _searchGlobSync(file, options: IOptions, cwd?: string): string[]
 		glob_options.cwd = cwd;
 	}
 
-	return FastGlob.sync(file, glob_options) as string[];
+	return globSync(file, glob_options) as string[];
 }
 
 /**

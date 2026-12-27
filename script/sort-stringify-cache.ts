@@ -6,7 +6,7 @@ import UString from 'uni-string';
 import { getCjkName, zhDictCompare } from '@novel-segment/util';
 import { slugify as slugifyTr } from 'transliteration';
 import { cjk2zhs, cjk2zht } from '@lazy-cjk/jp-table-convert';
-import { sync as FastGlobSync } from '@bluelovers/fast-glob';
+import { sync as FastGlobSync } from 'fast-glob';
 import { array_unique } from 'array-hyper-unique';
 import { serialize } from '@novel-segment/loader-line';
 import { console } from 'debug-color2';
