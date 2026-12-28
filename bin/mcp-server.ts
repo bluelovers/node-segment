@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 /**
  * MCP Server - Model Context Protocol 伺服器
- * MCP Server - Model Context Protocol Server
  *
  * 提供 MCP 協議介面供 AI 助手呼叫分詞測試功能。
- * Provides MCP protocol interface for AI assistants to call segmentation test functions.
  *
  * @module dev-segment-cli/mcp-server
  */
 
-// =============================================================================
-// 模組匯入區 / Module Imports Section
-// =============================================================================
+/**
+ * ===========================================================================
+ * 模組匯入區
+ * ===========================================================================
+ */
 
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
@@ -23,13 +23,14 @@ import {
 } from '@modelcontextprotocol/sdk/types.js';
 import { demoSegmentTestCore, ICliOptions } from './cli.core';
 
-// =============================================================================
-// MCP Server 設定 / MCP Server Configuration
-// =============================================================================
+/**
+ * ===========================================================================
+ * MCP Server 設定
+ * ===========================================================================
+ */
 
 /**
  * MCP Server 實例
- * MCP Server instance
  */
 const server = new Server(
 	{
@@ -49,7 +50,6 @@ const server = new Server(
 
 /**
  * 可用的 MCP 工具列表
- * Available MCP tools list
  */
 const TOOLS = [
 	{
@@ -166,7 +166,6 @@ const TOOLS = [
 
 /**
  * 處理工具列表請求
- * Handle tools list request
  */
 server.setRequestHandler(ListToolsRequestSchema, async () => {
 	return { tools: TOOLS };
@@ -174,7 +173,6 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
 
 /**
  * 處理工具呼叫請求
- * Handle tool call request
  */
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
 	const { name, arguments: args } = request.params;
@@ -247,7 +245,6 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
 /**
  * 啟動 MCP Server
- * Start MCP Server
  */
 async function main(): Promise<void>
 {

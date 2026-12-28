@@ -7,12 +7,11 @@ import { UString } from 'uni-string';
 import { IWordDebug } from '../util';
 import { POSTAG as IPOSTAG } from '@novel-segment/postag/lib/postag/ids';
 
-// 方向詞正則表達式，用於匹配東西南北等方向詞 / Direction word regex for matching directions like East, West, South, North
+/** 方向詞正則表達式，用於匹配東西南北等方向詞 */
 const DIRECTIONS_REGEXP = /^[東西南北东]+$/;
 
 /**
- * 詞典優化模組
- * Dictionary Optimizer Module
+ * 詞典優化模組 (Dictionary Optimizer)
  *
  * 負責對分詞結果進行優化處理，合併相鄰的詞彙以提升分詞準確度。
  * 主要功能包括：
@@ -21,53 +20,29 @@ const DIRECTIONS_REGEXP = /^[東西南北东]+$/;
  * - 處理數詞與量詞的組合
  * - 處理方向詞的合併
  *
- * Responsible for optimizing segmentation results by merging adjacent words to improve accuracy.
- * Main features include:
- * - Merging adjacent words that can form new words
- * - Handling adjective + particle combinations
- * - Handling numeral + quantifier combinations
- * - Handling direction word merging
- *
  * @author 老雷<leizongmin@gmail.com>
  */
 export class DictOptimizer extends SubSModuleOptimizer
 {
 
 	/**
-	 * 詞典對照表
-	 * Dictionary Lookup Table
+	 * 詞典對照表 (Dictionary Lookup Table)
 	 *
 	 * 儲存詞彙與其對應詞性的對照表，用於判斷詞彙是否可合併。
 	 * 繼承自父類別的屬性，並在此類別中指定具體的泛型類型。
-	 *
-	 * Stores the mapping between words and their corresponding part-of-speech tags.
-	 * Used to determine if words can be merged.
-	 * Inherited from parent class with specific generic type.
 	 *
 	 * @protected
 	 */
 	protected override _TABLE: IDICT<IWord>;
 
 	/**
-	 * 模組名稱
-	 * Module Name
-	 *
 	 * 用於識別此優化模組的名稱，在除錯時會顯示於詞彙的處理記錄中。
-	 *
-	 * The name used to identify this optimization module.
-	 * Displayed in word processing records during debugging.
 	 */
 	override name = 'DictOptimizer';
 
 	/**
-	 * 快取初始化
-	 * Cache Initialization
-	 *
 	 * 覆寫父類別的快取方法，初始化詞典對照表與詞性標籤。
 	 * 必須在執行優化前呼叫，以確保必要資源已載入。
-	 *
-	 * Overrides parent class cache method to initialize dictionary table and POS tags.
-	 * Must be called before optimization to ensure required resources are loaded.
 	 *
 	 * @override
 	 */
@@ -79,22 +54,12 @@ export class DictOptimizer extends SubSModuleOptimizer
 	}
 
 	/**
-	 * 判斷兩詞是否可合併
-	 * Determine if Two Words Can Be Merged
-	 *
 	 * 根據詞性判斷兩個相鄰詞彙是否可以合併為一個新詞。
 	 * 合併條件包括：
 	 * - 兩詞詞性相同
 	 * - 兩詞詞性有交集（位元運算 AND 不為零）
 	 * - 第一詞有詞性且第二詞無詞性
 	 * - 副詞 + 動詞組合，且合併後詞存在於詞典中
-	 *
-	 * Determines if two adjacent words can be merged into a new word based on their part-of-speech.
-	 * Merge conditions include:
-	 * - Both words have the same POS
-	 * - Both words have overlapping POS (bitwise AND is non-zero)
-	 * - First word has POS and second word has no POS
-	 * - Adverb + Verb combination, where merged word exists in dictionary
 	 *
 	 * @param {IWord} w1 - 第一個詞 / First word
 	 * @param {IWord} w2 - 第二個詞 / Second word
@@ -126,14 +91,13 @@ export class DictOptimizer extends SubSModuleOptimizer
 		let bool: boolean;
 		let m: number;
 
-		// 原始判斷模式：兩詞詞性完全相同 / Original condition: both words have identical POS
+		/** 原始判斷模式：兩詞詞性完全相同 */
 		if (w1.p === w2.p)
 		{
 			bool = true;
 		}
 		/**
 		 * 不確定沒有 BUG 但原始模式已經不合需求，因為單一項目可能有多個詞性
-		 * Uncertain if bug-free, but original pattern no longer meets requirements due to multiple POS per item
 		 */
 		else if (m = (w1.p & w2.p))
 		{
@@ -142,12 +106,12 @@ export class DictOptimizer extends SubSModuleOptimizer
 				bool = true;
 			}
 		}
-		// 允許例如「幾 + ％」的組合 / Allow combinations like "幾 + ％"
+		/** 允許例如「幾 + ％」的組合 */
 		else if (w1.p && typeof w2.p === 'undefined')
 		{
 			bool = true;
 		}
-		// 副詞 + 動詞組合 / Adverb + Verb combination
+		/** 副詞 + 動詞組合 */
 		else if (w1.p & POSTAG.D_D && w2.p & POSTAG.D_V)
 		{
 			({
@@ -168,14 +132,8 @@ export class DictOptimizer extends SubSModuleOptimizer
 	}
 
 	/**
-	 * 取得詞彙快取
-	 * Get Word Cache
-	 *
 	 * 從詞典中查詢指定詞彙，並快取查詢結果以避免重複查詢。
 	 * 若快取狀態已存在，則直接返回現有結果。
-	 *
-	 * Queries the dictionary for a specified word and caches the result to avoid repeated lookups.
-	 * If the cache state already exists, returns the existing result directly.
 	 *
 	 * @protected
 	 * @param {string} nw - 要查詢的新詞 / New word to query
@@ -185,14 +143,14 @@ export class DictOptimizer extends SubSModuleOptimizer
 	 */
 	_getWordCache(nw: string, nw_cache: IWord, nw_cache_exists: boolean)
 	{
-		// 若快取狀態尚未計算，則從詞典查詢 / If cache state not yet computed, query from dictionary
+		/** 若快取狀態尚未計算，則從詞典查詢 */
 		if (typeof nw_cache_exists === 'undefined')
 		{
 			const TABLE = this._TABLE;
 
-			// 取得詞彙資料，優先使用傳入的快取值 / Get word data, prefer passed cache value
+			/** 取得詞彙資料，優先使用傳入的快取值 */
 			nw_cache = nw_cache || TABLE[nw];
-			// 轉換為布林值表示詞彙是否存在 / Convert to boolean indicating if word exists
+			/** 轉換為布林值表示詞彙是否存在 */
 			nw_cache_exists = !!nw_cache;
 		}
 
@@ -204,9 +162,6 @@ export class DictOptimizer extends SubSModuleOptimizer
 	}
 
 	/**
-	 * 執行詞典優化
-	 * Perform Dictionary Optimization
-	 *
 	 * 對分詞結果進行優化處理，合併相鄰詞彙以提升分詞準確度。
 	 * 主要處理邏輯包括：
 	 * - 形容詞 + 助詞組合（如：不同 + 的 = 不同的）
@@ -218,17 +173,6 @@ export class DictOptimizer extends SubSModuleOptimizer
 	 *
 	 * 由於合併後可能產生新的可合併組合，會遞迴執行兩次以確保完整處理。
 	 *
-	 * Performs optimization on segmentation results by merging adjacent words to improve accuracy.
-	 * Main processing logic includes:
-	 * - Adjective + Particle combinations (e.g., 不同 + 的 = 不同的)
-	 * - Adjective + Noun combinations
-	 * - Adjacent words with same or mergeable POS
-	 * - Numeral combinations (percentage, decimal, thousand separator)
-	 * - Numeral + Quantifier combinations
-	 * - Direction word merging
-	 *
-	 * Since merging may create new mergeable combinations, runs twice recursively to ensure complete processing.
-	 *
 	 * @override
 	 * @param {IWord[]} words - 待優化的詞彙陣列 / Word array to optimize
 	 * @param {boolean} is_not_first - 是否為遞迴呼叫 / Whether this is a recursive call
@@ -236,12 +180,12 @@ export class DictOptimizer extends SubSModuleOptimizer
 	 */
 	override doOptimize(words: IWord[], is_not_first: boolean): IWord[]
 	{
-		// 初始化遞迴標記，預設為首次執行 / Initialize recursive flag, default to first run
+		/** 初始化遞迴標記，預設為首次執行 */
 		if (typeof is_not_first === 'undefined')
 		{
 			is_not_first = false;
 		}
-		// 取得詞典對照表與詞性標籤 / Get dictionary table and POS tags
+		/** 取得詞典對照表與詞性標籤 */
 		const TABLE = this._TABLE;
 		const POSTAG = this._POSTAG;
 		const self = this;
@@ -254,16 +198,15 @@ export class DictOptimizer extends SubSModuleOptimizer
 			let w2 = words[i + 1];
 			//debug(w1.w + ', ' + w2.w);
 
-			// 合併後的新詞 / New merged word
+			/** 合併後的新詞 */
 			let nw: string = w1.w + w2.w;
 
-			// 詞彙快取變數 / Word cache variables
+			/** 詞彙快取變數 */
 			let nw_cache: IWord;
 			let nw_cache_exists: boolean;
 
 			/**
 			 * 形容詞 + 助詞 = 形容詞，如：不同 + 的 = 不同的
-			 * Adjective + Particle = Adjective, e.g., 不同 + 的 = 不同的
 			 */
 			if (w1.w !== '了'
 				&& (w1.p & POSTAG.D_A)
@@ -280,7 +223,7 @@ export class DictOptimizer extends SubSModuleOptimizer
 
 				let mw = nw_cache;
 
-				// 若詞典無此詞或詞典中為形容詞，則合併 / Merge if not in dictionary or is adjective in dictionary
+				/** 若詞典無此詞或詞典中為形容詞，則合併 */
 				if (!mw || (mw.p & POSTAG.D_A))
 				{
 					if ((mw?.p & POSTAG.D_A))
@@ -309,7 +252,6 @@ export class DictOptimizer extends SubSModuleOptimizer
 
 			/**
 			 * 形容詞 + 名詞 = 名詞
-			 * Adjective + Noun = Noun
 			 */
 			if ((w1.p & POSTAG.D_A)
 				&& (w2.p & POSTAG.D_N)
@@ -341,9 +283,9 @@ export class DictOptimizer extends SubSModuleOptimizer
 				}
 			}
 
-			// 能組成一個新詞的（詞性必須相同
-			// Words that can form a new word (must have same POS)
-
+			/**
+			 * 能組成一個新詞的（詞性必須相同
+			 */
 			if (this.isMergeable(w1, w2, {
 				nw,
 				POSTAG,
@@ -373,13 +315,16 @@ export class DictOptimizer extends SubSModuleOptimizer
 				continue;
 			}
 
-			// ============================================
-			// 數詞組合 / Numeral combinations
+			/**
+			 * ============================================
+			 * 數詞組合
+			 */
 			if ((w1.p & POSTAG.A_M))
 			{
 				//debug(w2.w + ' ' + (w2.p & POSTAG.A_M));
-				// 百分比數字 如 10%，或者下一個詞也是數詞，則合併
-// Percentage numbers like 10%, or merge if next word is also numeral
+				/**
+				 * 百分比數字 如 10%，或者下一個詞也是數詞，則合併
+				 */
 				if ((
 					w2.p & POSTAG.A_M
 					&& !/^第/.test(w2.w)
@@ -395,10 +340,10 @@ export class DictOptimizer extends SubSModuleOptimizer
 					ie--;
 					continue;
 				}
-				// 數詞 + 量詞，合併。如：100個 / Numeral + Quantifier, merge. E.g., 100個
+				/** 數詞 + 量詞，合併。如：100個 */
 				if ((w2.p & POSTAG.A_Q))
 				{
-					// 數量詞 / Numeral-quantifier
+					/** 數量詞 */
 					let p = POSTAG.D_MQ;
 					let nw: string = w1.w + w2.w;
 
@@ -441,8 +386,7 @@ export class DictOptimizer extends SubSModuleOptimizer
 					ie--;
 					continue;
 				}
-				// 帶小數點的數字，如 "3 . 14"，或者 "十五點三" / Decimal numbers like "3 . 14" or "十五點三"
-				// 數詞 + "分之" + 數詞，如"五十分之一" / Numeral + "分之" + Numeral, e.g., "五十分之一"
+				/** 帶小數點的數字，如 "3 . 14"，或者 "十五點三"；數詞 + "分之" + 數詞，如"五十分之一" */
 				let w3 = words[i + 2];
 				if ((w3?.p & POSTAG.A_M))
 				{
@@ -468,9 +412,9 @@ export class DictOptimizer extends SubSModuleOptimizer
 					 */
 					if (w2.w === ',')
 					{
-						// 純數字正則 / Pure digit regex
+						/** 純數字正則 */
 						let _r1 = /^[\d０-９]+$/;
-						// 數字（含小數）正則 / Digit (with decimal) regex
+						/** 數字（含小數）正則 */
 						let _r2 = /^(?:(?:[\d０-９]+)?(?:\.[\d０-９]+)|(?:[\d０-９]+))$/;
 
 						if (_r1.test(w1.w) && _r2.test(w3.w))
@@ -489,10 +433,10 @@ export class DictOptimizer extends SubSModuleOptimizer
 				}
 			}
 
-			// 數百、數千、數萬等 + 量詞，如：數百個 / 數百, 數千, 數萬 etc. + Quantifier, e.g., 數百個
+			/** 數百、數千、數萬等 + 量詞，如：數百個 */
 			if (/^(?:[數数幾几][百千萬十億兆万亿]|毎)$/.test(w1.w) && w2.p & POSTAG.A_Q)
 			{
-				// 原始詞與新詞（目前未使用）/ Original word and new word (currently unused)
+				/** 原始詞與新詞（目前未使用） */
 				let ow: string = w1.w + w2.w;
 				let nw: string = w1.w + w2.w;
 
