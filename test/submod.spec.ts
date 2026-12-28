@@ -1,4 +1,7 @@
-import FastGlob from '@bluelovers/fast-glob';
+/// <reference types="node" />
+/// <reference types="jest" />
+import Bluebird from 'bluebird';
+import { sync as globSync } from "fast-glob";
 import { join, parse } from "path";
 import __root from '../__root';
 import { ISubOptimizer, ISubTokenizer } from '../lib/mod';
@@ -13,8 +16,7 @@ const segment = new SegmentCore;
 describe(`check all files`, () =>
 {
 
-	const files = FastGlob
-		.sync<string>([
+	const files = globSync([
 			'!*.d.ts',
 			'*.ts',
 		], {
@@ -23,8 +25,7 @@ describe(`check all files`, () =>
 		})
 	;
 
-	FastGlob
-		.sync<string>([
+	globSync([
 			'*/index.ts',
 		], {
 			cwd: join(__root, 'lib', 'submod'),

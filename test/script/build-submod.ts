@@ -2,14 +2,14 @@
  * Created by user on 2020/7/1.
  */
 
-import FastGlob from '@bluelovers/fast-glob';
+import Bluebird from 'bluebird';
+import { async as globAsync } from "fast-glob";
 import { join, parse } from 'path';
 import { outputFile } from 'fs-extra';
 
 const __root = join(__dirname, '../..');
 
-FastGlob
-	.async<string>([
+globAsync([
 	'!*.d.ts',
 	'*.ts',
 ], {

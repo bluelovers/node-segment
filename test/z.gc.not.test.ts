@@ -1,5 +1,6 @@
 import { createSegment } from './lib';
-import FastGlob from '@bluelovers/fast-glob/bluebird';
+import Bluebird from 'bluebird';
+import { sync as globSync } from "fast-glob";
 import { join } from 'path';
 import { readFileSync } from 'fs';
 
@@ -11,8 +12,7 @@ describe(`check not gc`, () =>
 
 	const __res = join(__dirname, 'res/gc.not');
 
-	FastGlob
-		.sync([
+	globSync([
 		'**/*.txt',
 	], {
 		cwd: __res

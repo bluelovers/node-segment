@@ -6,17 +6,18 @@ import { relative } from 'path';
 import { removeSync } from 'fs-extra';
 import { temp_root, project_root } from '../../project.config';
 import { debug } from '../../lib/util';
-import { async as FastGlob } from '@bluelovers/fast-glob/bluebird';
+import Bluebird from 'bluebird';
+import { async as globAsync } from "fast-glob";
 
 console.time(`[delete] cache`);
 
-export default FastGlob([
+export default Bluebird.resolve<string[]>(globAsync([
 	'**/cache.db',
 	'**/cache*.db',
 ], {
 	cwd: temp_root,
 	absolute: true,
-})
+}))
 .map((cache_file) => {
 
 	debug(relative(project_root, cache_file));
