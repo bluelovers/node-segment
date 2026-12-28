@@ -2,27 +2,28 @@
 "use strict";
 /**
  * MCP Server - Model Context Protocol 伺服器
- * MCP Server - Model Context Protocol Server
  *
  * 提供 MCP 協議介面供 AI 助手呼叫分詞測試功能。
- * Provides MCP protocol interface for AI assistants to call segmentation test functions.
  *
  * @module dev-segment-cli/mcp-server
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-// =============================================================================
-// 模組匯入區 / Module Imports Section
-// =============================================================================
+/**
+ * ===========================================================================
+ * 模組匯入區
+ * ===========================================================================
+ */
 const index_js_1 = require("@modelcontextprotocol/sdk/server/index.js");
 const stdio_js_1 = require("@modelcontextprotocol/sdk/server/stdio.js");
 const types_js_1 = require("@modelcontextprotocol/sdk/types.js");
 const cli_core_1 = require("./cli.core");
-// =============================================================================
-// MCP Server 設定 / MCP Server Configuration
-// =============================================================================
+/**
+ * ===========================================================================
+ * MCP Server 設定
+ * ===========================================================================
+ */
 /**
  * MCP Server 實例
- * MCP Server instance
  */
 const server = new index_js_1.Server({
     name: 'dev-segment-cli',
@@ -32,12 +33,11 @@ const server = new index_js_1.Server({
         tools: {},
     },
 });
-// =============================================================================
-// 工具定義 / Tool Definitions
-// =============================================================================
+/** ============================================================================= */
+/** 工具定義 */
+/** ============================================================================= */
 /**
  * 可用的 MCP 工具列表
- * Available MCP tools list
  */
 const TOOLS = [
     {
@@ -147,19 +147,17 @@ const TOOLS = [
         },
     },
 ];
-// =============================================================================
-// 請求處理 / Request Handlers
-// =============================================================================
+/** ============================================================================= */
+/** 請求處理 */
+/** ============================================================================= */
 /**
  * 處理工具列表請求
- * Handle tools list request
  */
 server.setRequestHandler(types_js_1.ListToolsRequestSchema, async () => {
     return { tools: TOOLS };
 });
 /**
  * 處理工具呼叫請求
- * Handle tool call request
  */
 server.setRequestHandler(types_js_1.CallToolRequestSchema, async (request) => {
     const { name, arguments: args } = request.params;
@@ -192,8 +190,7 @@ server.setRequestHandler(types_js_1.CallToolRequestSchema, async (request) => {
             default:
                 throw new types_js_1.McpError(types_js_1.ErrorCode.MethodNotFound, `未知的工具 / Unknown tool: ${name}`);
         }
-        // 執行分詞測試
-        // Execute segmentation test
+        /** 執行分詞測試 */
         const result = await (0, cli_core_1.demoSegmentTestCore)(options);
         return {
             content: [
@@ -211,12 +208,11 @@ server.setRequestHandler(types_js_1.CallToolRequestSchema, async (request) => {
         throw new types_js_1.McpError(types_js_1.ErrorCode.InternalError, `執行錯誤 / Execution error: ${error instanceof Error ? error.message : String(error)}`);
     }
 });
-// =============================================================================
-// 啟動伺服器 / Start Server
-// =============================================================================
+/** ============================================================================= */
+/** 啟動伺服器 */
+/** ============================================================================= */
 /**
  * 啟動 MCP Server
- * Start MCP Server
  */
 async function main() {
     const transport = new stdio_js_1.StdioServerTransport();

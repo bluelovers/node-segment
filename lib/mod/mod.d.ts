@@ -26,7 +26,7 @@ export declare class SModule implements ISModule {
     /**
      * 构造函数
      *
-     * @param {Segment} segment - / 分词接口实例
+     * @param {Segment} segment - 分词接口实例
      */
     constructor(segment: Segment);
     /**

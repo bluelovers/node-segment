@@ -2,53 +2,56 @@
 "use strict";
 /**
  * CLI 工具入口點
- * CLI Tool Entry Point
  *
  * 提供命令列介面進行分詞測試，供 AI agent 自動化呼叫使用。
- * Provides command-line interface for segmentation testing, designed for AI agent automation.
  *
  * @module dev-segment-cli
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-// =============================================================================
-// 模組匯入區 / Module Imports Section
-// =============================================================================
+/**
+ * ===========================================================================
+ * 模組匯入區
+ * ===========================================================================
+ */
 const fs_extra_1 = require("fs-extra");
 const upath2_1 = require("upath2");
 const cli_core_1 = require("./cli.core");
-// =============================================================================
-// 命令列參數解析 / Command Line Arguments Parsing
-// =============================================================================
+/**
+ * ===========================================================================
+ * 命令列參數解析
+ * ===========================================================================
+ */
 /**
  * 解析 JSON 字串參數
- * Parse JSON string argument
  *
- * @param value - 字串值或 JSON 陣列字串 / String value or JSON array string
- * @returns 解析後的陣列或包裝後的字串 / Parsed array or wrapped string
+ * @param value - 字串值或 JSON 陣列字串
+ * @returns 解析後的陣列或包裝後的字串
  */
 function parseArrayArg(value) {
     try {
-        // 嘗試解析為 JSON 陣列
-        // Try to parse as JSON array
+        /**
+         * 嘗試解析為 JSON 陣列
+         */
         const parsed = JSON.parse(value);
         if (Array.isArray(parsed)) {
             return parsed;
         }
     }
     catch {
-        // 不是有效的 JSON，視為單一字串
-        // Not valid JSON, treat as single string
+        /**
+         * 不是有效的 JSON，視為單一字串
+         */
     }
-    // 將單一字串包裝為陣列
-    // Wrap single string in array
+    /**
+     * 將單一字串包裝為陣列
+     */
     return [value];
 }
 /**
  * 從 JSON 或 JS 檔案載入設定
- * Load configuration from JSON or JS file
  *
- * @param configPath - 設定檔路徑 / Configuration file path
- * @returns CLI 選項物件 / CLI options object
+ * @param configPath - 設定檔路徑
+ * @returns CLI 選項物件
  */
 function loadConfigFile(configPath) {
     const absolutePath = (0, upath2_1.resolve)(configPath);
@@ -59,18 +62,21 @@ function loadConfigFile(configPath) {
     const ext = (0, upath2_1.extname)(absolutePath).toLowerCase();
     try {
         if (ext === '.json') {
-            // 讀取 JSON 檔案
-            // Read JSON file
+            /**
+             * 讀取 JSON 檔案
+             */
             const content = (0, fs_extra_1.readFileSync)(absolutePath, 'utf8');
             return JSON.parse(content);
         }
         else if (ext === '.js' || ext === '.cjs' || ext === '.mjs' || ext === '.ts' || ext === '.cts' || ext === '.mts') {
-            // 使用 require 載入 JS 檔案
-            // Load JS file using require
+            /**
+             * 使用 require 載入 JS 檔案
+             */
             // eslint-disable-next-line @typescript-eslint/no-var-requires
             const config = require(absolutePath);
-            // 處理 ES module default export
-            // Handle ES module default export
+            /**
+             * 處理 ES module default export
+             */
             return config.default || config;
         }
         else {
@@ -86,21 +92,22 @@ function loadConfigFile(configPath) {
 }
 /**
  * 合併設定選項（命令列優先於設定檔）
- * Merge configuration options (command line takes precedence over config file)
  *
- * @param fileOptions - 從設定檔載入的選項 / Options from config file
- * @param cliOptions - 從命令列解析的選項 / Options from command line
- * @returns 合併後的選項 / Merged options
+ * @param fileOptions - 從設定檔載入的選項
+ * @param cliOptions - 從命令列解析的選項
+ * @returns 合併後的選項
  */
 function mergeOptions(fileOptions, cliOptions) {
-    // 命令列參數優先於設定檔
-    // Command line arguments take precedence over config file
+    /**
+     * 命令列參數優先於設定檔
+     */
     const merged = {
         ...fileOptions,
         ...cliOptions,
     };
-    // 對於陣列類型的選項，如果兩邊都有則合併
-    // For array-type options, merge if both exist
+    /**
+     * 陣列類型的選項若兩邊都有值則合併，避免覆蓋設定檔提供的項目
+     */
     if (fileOptions.expectedContains && cliOptions.expectedContains) {
         merged.expectedContains = [...fileOptions.expectedContains, ...cliOptions.expectedContains];
     }
@@ -126,9 +133,8 @@ function mergeOptions(fileOptions, cliOptions) {
 }
 /**
  * 解析命令列參數
- * Parse command line arguments
  *
- * @returns 包含選項和設定檔路徑的物件 / Object containing options and config file path
+ * @returns 包含選項和設定檔路徑的物件
  */
 function parseArgs() {
     const args = process.argv.slice(2);
@@ -214,8 +220,9 @@ function parseArgs() {
                 process.exit(0);
                 break;
             default:
-                // 如果第一個參數不是選項，視為文字輸入
-                // If the first argument is not an option, treat it as text input
+                /**
+                 * 第一個不是選項的參數視為文字輸入
+                 */
                 if (!arg.startsWith('-') && !options.text) {
                     options.text = arg;
                 }
@@ -227,7 +234,6 @@ function parseArgs() {
 }
 /**
  * 顯示說明訊息
- * Display help message
  */
 function printHelp() {
     console.log(`
@@ -327,17 +333,19 @@ AI Agent 使用說明 (AI Agent Usage):
   - matchFailures: 匹配失敗詳情 / Match failure details
 `);
 }
-// =============================================================================
-// 主程式進入點 / Main Program Entry Point
-// =============================================================================
+/**
+ * ===========================================================================
+ * 主程式進入點
+ * ===========================================================================
+ */
 /**
  * 主程式
- * Main program
  */
 async function main() {
     const { options: cliOptions, configFile } = parseArgs();
-    // 如果有設定檔，載入並合併選項
-    // If config file exists, load and merge options
+    /**
+     * 有設定檔時先載入並與命令列選項合併
+     */
     let options;
     if (configFile) {
         const fileOptions = loadConfigFile(configFile);
@@ -346,27 +354,31 @@ async function main() {
     else {
         options = cliOptions;
     }
-    // 驗證必要參數
-    // Validate required parameters
+    /**
+     * 必須提供待分詞的文字來源，否則顯示說明並結束
+     */
     if (!options.text && !options.file) {
         console.error('錯誤: 必須提供 --text 或 --file 參數 / Error: Must provide --text or --file parameter');
         printHelp();
         process.exit(1);
     }
     try {
-        // 執行分詞測試
-        // Execute segmentation test
+        /**
+         * 執行分詞測試
+         */
         const result = await (0, cli_core_1.demoSegmentTestCore)(options);
-        // 輸出結果
-        // Output result
+        /**
+         * 依輸出格式輸出結果
+         */
         if (options.outputFormat === 'json') {
             console.log(JSON.stringify(result, null, options.quiet ? 0 : 2));
         }
         else {
             console.log(result.outputText);
         }
-        // 根據測試結果設定結束碼
-        // Set exit code based on test result
+        /**
+         * 測試失敗以非零結束碼回報，供自動化判斷結果
+         */
         if (!result.success) {
             process.exit(1);
         }
@@ -392,7 +404,8 @@ async function main() {
         process.exit(1);
     }
 }
-// 執行主程式
-// Execute main program
+/**
+ * 執行主程式
+ */
 main();
 //# sourceMappingURL=cli.js.map
