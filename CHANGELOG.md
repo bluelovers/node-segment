@@ -3,6 +3,43 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.0.0](https://github.com/bluelovers/ws-segment/compare/novel-segment@2.7.128...novel-segment@3.0.0) (2026-12-28)
+
+
+
+### 📦　Code Refactoring
+
+* **core:** 優化程式碼註解與文件描述 ([f145dde](https://github.com/bluelovers/ws-segment/commit/f145dde8750be69dc78a3b6374004c054055f63a))
+
+
+### 📚　Documentation
+
+* **core:** 移除程式碼中的英文註解與說明 ([5b087be](https://github.com/bluelovers/ws-segment/commit/5b087be8fbd93417f89baf63d6817a3edd58b711))
+
+
+### 🚨　Tests
+
+* **demo:** 更新測試範例中的依賴套件導入方式 ([43d56b6](https://github.com/bluelovers/ws-segment/commit/43d56b689282123083b6927a4505c331399330d1))
+
+
+### 🛠　Build System
+
+* update build ([65f2675](https://github.com/bluelovers/ws-segment/commit/65f26750921e20af266f69cceb8bdd71bbf28663))
+* update build ([1828917](https://github.com/bluelovers/ws-segment/commit/1828917ae6f92233037701ecc5f532c4cd5c7ec9))
+* **deps:** 遷移至 fast-glob 並更新測試與發佈腳本 ([b671c45](https://github.com/bluelovers/ws-segment/commit/b671c45d963cbb476d9db0d9d552a8535e317701))
+* **deps:** 更新依賴項目並優化模組導入方式 ([2d62f6c](https://github.com/bluelovers/ws-segment/commit/2d62f6c38d4631a741fff348353acc5cdbdf8813))
+
+
+### ♻️　Chores
+
+* sync version ([a288b29](https://github.com/bluelovers/ws-segment/commit/a288b29ee749559ca03af619db7218834b41070a))
+
+
+### 🔖　Miscellaneous
+
+* . ([2e2e9ee](https://github.com/bluelovers/ws-segment/commit/2e2e9eee2405f929b5838ebda3b2dcd02b9497ca))
+
+
 ## [2.7.128](https://github.com/bluelovers/ws-segment/compare/novel-segment@2.7.127...novel-segment@2.7.128) (2026-12-09)
 
 
