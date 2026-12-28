@@ -7,6 +7,9 @@ import { inspect, InspectOptions } from 'util';
 
 export { IWordDebug, IWordDebugInfo, debug_token, toHex, token_add_info }
 
+/**
+ * 以 inspect 格式化除錯參數陣列（預設啟用色彩）
+ */
 export function debug_inspect(argv: any[], options: InspectOptions = {})
 {
 	options = Object.assign({
@@ -19,16 +22,23 @@ export function debug_inspect(argv: any[], options: InspectOptions = {})
 	}, []);
 }
 
+/** 以彩色 inspect 格式輸出除錯訊息 */
 export function debug(...argv)
 {
 	return console.log(...debug_inspect(argv));
 }
 
+/** 以自訂 inspect 選項輸出除錯訊息 */
 export function debug_options(argv: any[], options?: InspectOptions)
 {
 	return console.log(...debug_inspect(argv, options));
 }
 
+/**
+ * 檢查 n 是否帶有 argv 中任一位元遮罩（任一命中即回傳該命中值，全未命中回傳 0）
+ *
+ * 未傳入遮罩時直接回傳 n 本身。
+ */
 export function hexAndAny(n: number, p?: number, ...argv: number[]): number
 export function hexAndAny(n: number, ...argv: number[])
 {
@@ -50,6 +60,11 @@ export function hexAndAny(n: number, ...argv: number[])
 	return 0;
 }
 
+/**
+ * 檢查 n 是否同時帶有全部 argv 位元遮罩（全數命中回傳命中組合，任一未命中回傳 0）
+ *
+ * 未傳入遮罩時直接回傳 n 本身。
+ */
 export function hexAnd(n: number, p?: number, ...argv: number[]): number
 export function hexAnd(n: number, ...argv: number[])
 {
@@ -75,6 +90,7 @@ export function hexAnd(n: number, ...argv: number[])
 	return n;
 }
 
+/** 將 argv 的位元遮罩全部疊加（OR）到 n 上 */
 export function hexOr(n: number, p?: number, ...argv: number[]): number
 export function hexOr(n: number, ...argv: number[])
 {

@@ -11,31 +11,23 @@ import isUnset from '../util/isUnset';
 
 /**
  * 預設最大區塊數量
- * Default Maximum Chunk Count
  *
  * 防止因無分段導致分析過久甚至超過處理負荷的預設上限值。
- * Default upper limit to prevent analysis from taking too long or exceeding processing capacity due to lack of segmentation.
  */
 export const DEFAULT_MAX_CHUNK_COUNT = 40;
 
 /**
  * 預設最大區塊數量最小值
- * Default Maximum Chunk Count Minimum
  *
  * 用於限制 MAX_CHUNK_COUNT 遞減時的最小值。
- * Used to limit the minimum value when MAX_CHUNK_COUNT decreases.
  */
 export const DEFAULT_MAX_CHUNK_COUNT_MIN = 30;
 
 /**
- * 字典識別分詞器
- * Dictionary Tokenizer
+ * 字典識別分詞器 (Dictionary Tokenizer)
  *
  * 使用字典匹配方式進行分詞的核心模組。
  * 採用類似 MMSG 的分詞演算法，找出所有分詞可能並進行評估排序。
- *
- * Core module for dictionary-based segmentation.
- * Uses MMSG-like segmentation algorithm to find all possible segmentations and evaluate them.
  *
  * @author 老雷<leizongmin@gmail.com>
  */
@@ -44,15 +36,10 @@ export class DictTokenizer extends SubSModuleTokenizer
 
 	/**
 	 * 最大區塊數量
-	 * Maximum Chunk Count
 	 *
 	 * 防止因無分段導致分析過久甚至超過處理負荷。
 	 * 越高越精準但是處理時間會加倍成長甚至超過記憶體能處理的程度。
 	 * 數字越小越快。
-	 *
-	 * Prevents analysis from taking too long or exceeding processing capacity due to lack of segmentation.
-	 * Higher values are more accurate but processing time grows exponentially and may exceed memory capacity.
-	 * Lower values are faster.
 	 *
 	 * FATAL ERROR: CALL_AND_RETRY_LAST Allocation failed - JavaScript heap out of memory
 	 *
@@ -62,22 +49,16 @@ export class DictTokenizer extends SubSModuleTokenizer
 
 	/**
 	 * 最大區塊數量最小值
-	 * Maximum Chunk Count Minimum
 	 *
 	 * 追加新模式使 MAX_CHUNK_COUNT 遞減來防止無分段長段落的總處理次數過高。
 	 * 由 DEFAULT_MAX_CHUNK_COUNT_MIN 來限制最小值。
-	 *
-	 * When adding new mode, MAX_CHUNK_COUNT decreases to prevent excessive total processing count for long unsegmented paragraphs.
-	 * Limited by DEFAULT_MAX_CHUNK_COUNT_MIN.
 	 */
 	DEFAULT_MAX_CHUNK_COUNT_MIN = DEFAULT_MAX_CHUNK_COUNT_MIN;
 
 	/**
 	 * 字典表
-	 * Dictionary Table
 	 *
 	 * 儲存單詞及其詞性、頻率等資訊的字典。
-	 * Dictionary storing words and their part-of-speech, frequency, and other information.
 	 *
 	 * @protected
 	 */
@@ -85,10 +66,8 @@ export class DictTokenizer extends SubSModuleTokenizer
 
 	/**
 	 * 二維字典表
-	 * Two-dimensional Dictionary Table
 	 *
 	 * 根據詞長分類的字典表，用於優化匹配效能。
-	 * Dictionary table classified by word length for optimized matching performance.
 	 *
 	 * @protected
 	 */
@@ -96,13 +75,9 @@ export class DictTokenizer extends SubSModuleTokenizer
 
 	/**
 	 * 快取初始化
-	 * Cache Initialization
 	 *
 	 * 從 Segment 實例取得字典表與詞性標籤的快取引用。
 	 * 同時根據選項設定最大與最小區塊數量限制。
-	 *
-	 * Gets dictionary table and part-of-speech tag cache references from the Segment instance.
-	 * Also sets maximum and minimum chunk count limits based on options.
 	 *
 	 * @override
 	 * @protected
@@ -114,13 +89,13 @@ export class DictTokenizer extends SubSModuleTokenizer
 		this._TABLE2 = this.segment.getDict('TABLE2');
 		this._POSTAG = this.segment.POSTAG;
 
-		// 設定自訂最大區塊數量 / Set custom maximum chunk count
+		/** 設定自訂最大區塊數量 */
 		if (typeof this.segment.options.maxChunkCount === 'number' && this.segment.options.maxChunkCount > DEFAULT_MAX_CHUNK_COUNT_MIN)
 		{
 			this.MAX_CHUNK_COUNT = this.segment.options.maxChunkCount;
 		}
 
-		// 設定自訂最小區塊數量 / Set custom minimum chunk count
+		/** 設定自訂最小區塊數量 */
 		if (typeof this.segment.options.minChunkCount === 'number' && this.segment.options.minChunkCount > DEFAULT_MAX_CHUNK_COUNT_MIN)
 		{
 			this.DEFAULT_MAX_CHUNK_COUNT_MIN = this.segment.options.minChunkCount;
@@ -129,13 +104,9 @@ export class DictTokenizer extends SubSModuleTokenizer
 
 	/**
 	 * 對未識別的單詞進行分詞
-	 * Split Unrecognized Words
 	 *
 	 * 遍歷單詞陣列，對未識別的單詞（詞性 p = 0）進行字典匹配。
 	 * 將匹配結果與已識別的單詞合併返回。
-	 *
-	 * Iterates through the word array and performs dictionary matching for unrecognized words (part-of-speech p = 0).
-	 * Merges matching results with recognized words and returns them.
 	 *
 	 * @param {IWord[]} words - 單詞陣列
 	 * @returns {IWord[]} 分詞後的單詞陣列
@@ -151,14 +122,14 @@ export class DictTokenizer extends SubSModuleTokenizer
 		let ret: IWord[] = [];
 		for (let i = 0, word; word = words[i]; i++)
 		{
-			// 已識別的單詞直接加入結果 / Add recognized words directly to result
+			/** 已識別的單詞直接加入結果 */
 			if (word.p > 0)
 			{
 				ret.push(word);
 				continue;
 			}
 
-			// 仅对未识别的词进行匹配
+			/** 仅对未识别的词进行匹配 */
 			let wordinfo = this.matchWord(word.w, 0, words[i - 1]);
 			if (wordinfo.length < 1)
 			{
@@ -166,12 +137,12 @@ export class DictTokenizer extends SubSModuleTokenizer
 				continue;
 			}
 
-			// 分离出已识别的单词
+			/** 分离出已识别的单词 */
 			let lastc = 0;
 
 			wordinfo.forEach(function (bw, ui)
 			{
-				// 處理匹配詞之間的未識別文字片段 / Process unrecognized text fragments between matched words
+				/** 處理匹配詞之間的未識別文字片段 */
 				if (bw.c > lastc)
 				{
 					ret.push({
@@ -179,7 +150,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 					});
 				}
 
-				// 建立帶有字典資訊的詞元 / Create token with dictionary information
+				/** 建立帶有字典資訊的詞元 */
 				let cw = self.createRawToken({
 					w: bw.w,
 					f: bw.f,
@@ -198,7 +169,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 				lastc = bw.c + bw.w.length;
 			});
 
-			// 處理最後一段未識別的文字 / Process the last unrecognized text fragment
+			/** 處理最後一段未識別的文字 */
 			let lastword = wordinfo[wordinfo.length - 1];
 			if (lastword.c + lastword.w.length < word.w.length)
 			{
@@ -210,23 +181,19 @@ export class DictTokenizer extends SubSModuleTokenizer
 			}
 		}
 
-		// 釋放參考以協助垃圾回收 / Release references to assist garbage collection
+		/** 釋放參考以協助垃圾回收 */
 		words = undefined;
 
 		return ret;
 	}
 
-	// =================================================================
+	/** ================================================================= */
 
 	/**
 	 * 匹配單詞，返回相關資訊
-	 * Match Words and Return Related Information
 	 *
 	 * 從指定位置開始掃描文本，在二維字典表中查找所有可能的單詞匹配。
 	 * 返回匹配到的單詞資訊陣列，包含單詞內容、位置和頻率。
-	 *
-	 * Scans text from the specified position, searching for all possible word matches in the two-dimensional dictionary table.
-	 * Returns an array of matched word information, including word content, position, and frequency.
 	 *
 	 * @protected
 	 * @param {string} text - 待匹配的文本
@@ -242,10 +209,10 @@ export class DictTokenizer extends SubSModuleTokenizer
 
 		const TABLE2 = this._TABLE2;
 
-		// 匹配可能出现的单词
+		/** 匹配可能出现的单词 */
 		while (cur < text.length)
 		{
-			// 遍歷所有詞長的字典表 / Iterate through dictionary tables of all word lengths
+			/** 遍歷所有詞長的字典表 */
 			for (let i in TABLE2)
 			{
 				let w = text.substr(cur, i as any as number);
@@ -266,7 +233,6 @@ export class DictTokenizer extends SubSModuleTokenizer
 
 	/**
 	 * 選擇最有可能匹配的單詞
-	 * Select Most Likely Matched Words
 	 *
 	 * 使用類似 MMSG 的分詞演算法評估所有可能的分詞組合。
 	 * 根據以下幾項指標綜合評估排名：
@@ -275,14 +241,6 @@ export class DictTokenizer extends SubSModuleTokenizer
 	 * - b：每個詞長度標準差最小
 	 * - c：未識別詞最少
 	 * - d：符合語法結構程度（如數詞後跟量詞加分）
-	 *
-	 * Uses MMSG-like segmentation algorithm to evaluate all possible segmentation combinations.
-	 * Comprehensive ranking based on the following indicators:
-	 * - x: Minimum word count
-	 * - a: Maximum average word frequency
-	 * - b: Minimum word length standard deviation
-	 * - c: Minimum unrecognized words
-	 * - d: Grammatical structure compliance (e.g., bonus for numeral followed by quantifier)
 	 *
 	 * @protected
 	 * @param {IWord[]} words - 單詞資訊陣列
@@ -296,7 +254,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 		const POSTAG = this._POSTAG;
 		let ret: IWord[] = [];
 
-		// 将单词按位置分组
+		/** 将单词按位置分组 */
 		let wordpos = this.getPosInfo(words, text);
 		//debug(wordpos);
 
@@ -310,14 +268,16 @@ export class DictTokenizer extends SubSModuleTokenizer
 		 * d、符合语法结构项：如两个连续的动词减分，数词后面跟量词加分；
 		 * 取以上几项综合排名最最好的
 		 */
-		// 取得所有可能的分詞組合 / Get all possible segmentation combinations
+		/** 取得所有可能的分詞組合 */
 		let chunks = this.getChunks(wordpos, 0, text);
 		//debug(chunks);
-		let assess: Array<IAssessRow> = [];  // 评价表
+
+		/** 评价表 */
+		let assess: Array<IAssessRow> = [];
 
 		//console.log(chunks);
 
-		// 对各个分支就行评估
+		/** 对各个分支就行评估 */
 		for (let i = 0, chunk: IWord[]; chunk = chunks[i]; i++)
 		{
 			assess[i] = {
@@ -329,12 +289,13 @@ export class DictTokenizer extends SubSModuleTokenizer
 
 				index: i,
 			};
-			// 词平均长度
+			/** 词平均长度 */
 			let sp = text.length / chunk.length;
-			// 句子经常包含的语法结构
-			let has_D_V = false;  // 是否包含动词
 
-			// 遍历各个词
+			/** 句子经常包含的语法结构，是否包含动词 */
+			let has_D_V = false;
+
+			/** 遍历各个词 */
 			let prew: IWord;
 
 			if (preword)
@@ -370,7 +331,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 						has_D_V = true;
 					}
 
-					// ================ 检查语法结构 ===================
+					/** ================ 检查语法结构 =================== */
 					if (prew)
 					{
 						if (prew.w === '年' && (
@@ -382,7 +343,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 							assess[i].d += 0.5;
 						}
 
-						// 如果上一个词是数词且当前词是量词（单位），则加分
+						/** 如果上一个词是数词且当前词是量词（单位），则加分 */
 						if (
 							(prew.p & POSTAG.A_M)
 							&&
@@ -395,11 +356,11 @@ export class DictTokenizer extends SubSModuleTokenizer
 							assess[i].d++;
 						}
 
-						// 如果当前词是动词
+						/** 如果当前词是动词 */
 						if (w.p & POSTAG.D_V)
 						{
 							has_D_V = true;
-							// 如果是连续的两个动词，则减分
+							/** 如果是连续的两个动词，则减分 */
 							//if ((prew.p & POSTAG.D_V) > 0)
 							//assess[i].d--;
 
@@ -411,13 +372,13 @@ export class DictTokenizer extends SubSModuleTokenizer
 							}
 							*/
 
-							// 如果是 副词 + 动词，则加分
+							/** 如果是 副词 + 动词，则加分 */
 							if (prew.p & POSTAG.D_D)
 							{
 								assess[i].d++;
 							}
 						}
-						// 如果是地区名、机构名或形容词，后面跟地区、机构、代词、名词等，则加分
+						/** 如果是地区名、机构名或形容词，后面跟地区、机构、代词、名词等，则加分 */
 						if ((
 								(prew.p & POSTAG.A_NS)
 								|| (prew.p & POSTAG.A_NT)
@@ -433,7 +394,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 						{
 							assess[i].d++;
 						}
-						// 如果是 方位词 + 数量词，则加分
+						/** 如果是 方位词 + 数量词，则加分 */
 						if (
 							(prew.p & POSTAG.D_F)
 							&&
@@ -445,7 +406,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 							//debug(prew, w);
 							assess[i].d++;
 						}
-						// 如果是 姓 + 名词，则加分
+						/** 如果是 姓 + 名词，则加分 */
 						if (
 							(
 								prew.w in FAMILY_NAME_1
@@ -473,7 +434,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 							assess[i].d += 0.5;
 						}
 
-						// 探测下一个词
+						/** 探测下一个词 */
 						let nextw = chunk[j + 1];
 						if (nextw)
 						{
@@ -576,7 +537,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 								}
 							}
 
-							// @FIXME 暴力解決 三天后 的問題
+							/** @FIXME 暴力解決 三天后 的問題 */
 							if (nextw.w === '后' && w.p & POSTAG.D_T && hexAndAny(prew.p,
 								POSTAG.D_MQ,
 								POSTAG.A_M,
@@ -584,7 +545,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 							{
 								assess[i].d++;
 							}
-							// @FIXME 到湖中間后手終於能休息了
+							/** @FIXME 到湖中間后手終於能休息了 */
 							else if (
 								(
 									nextw.w === '后'
@@ -629,19 +590,19 @@ export class DictTokenizer extends SubSModuleTokenizer
 							}
 						}
 					}
-					// ===========================================
+					/** =========================================== */
 				}
 				else
 				{
-					// 未识别的词数量
+					/** 未识别的词数量 */
 					assess[i].c++;
 				}
-				// 标准差
+				/** 标准差 */
 				assess[i].b += Math.pow(sp - w.w.length, 2);
 				prew = chunk[j];
 			}
 
-			// 如果句子中包含了至少一个动词
+			/** 如果句子中包含了至少一个动词 */
 			if (has_D_V === false) assess[i].d -= 0.5;
 
 			assess[i].a = assess[i].a / chunk.length;
@@ -650,7 +611,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 
 		//console.dir(assess);
 
-		// 计算排名
+		/** 计算排名 */
 		let top = this.getTops(assess);
 		let currchunk = chunks[top];
 
@@ -665,7 +626,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 			//console.log(currchunk);
 		}
 
-		// 剔除不能识别的词
+		/** 剔除不能识别的词 */
 		for (let i = 0, word: IWord; word = currchunk[i]; i++)
 		{
 			if (!(word.w in TABLE))
@@ -675,7 +636,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 		}
 		ret = currchunk;
 
-		// 試圖主動清除記憶體
+		/** 試圖主動清除記憶體 */
 		assess = undefined;
 		chunks = undefined;
 		currchunk = undefined;
@@ -688,13 +649,9 @@ export class DictTokenizer extends SubSModuleTokenizer
 
 	/**
 	 * 評價排名
-	 * Evaluation Ranking
 	 *
 	 * 根據評估指標計算各分詞組合的綜合得分並排名。
 	 * 選取得分最高的分詞組合作為最佳結果。
-	 *
-	 * Calculates comprehensive scores for each segmentation combination based on evaluation indicators and ranks them.
-	 * Selects the highest-scoring segmentation combination as the best result.
 	 *
 	 * @param {Array<IAssessRow>} assess - 評估資料陣列
 	 * @returns {number} 最佳分詞組合的索引
@@ -702,7 +659,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 	getTops(assess: Array<IAssessRow>)
 	{
 		//debug(assess);
-		// 取各项最大值
+		/** 取各项最大值 */
 		let top: IAssessRow = {
 			x: assess[0].x,
 			a: assess[0].a,
@@ -711,31 +668,36 @@ export class DictTokenizer extends SubSModuleTokenizer
 			d: assess[0].d,
 		};
 
-		// 取得各項指標的極值 / Get extreme values for each indicator
+		/** 取得各項指標的極值 */
 		for (let i = 1, ass: IAssessRow; ass = assess[i]; i++)
 		{
-			if (ass.a > top.a) top.a = ass.a;  // 取最大平均词频
-			if (ass.b < top.b) top.b = ass.b;  // 取最小标准差
-			if (ass.c > top.c) top.c = ass.c;  // 取最大未识别词
-			if (ass.d < top.d) top.d = ass.d;  // 取最小语法分数
-			if (ass.x > top.x) top.x = ass.x;  // 取最大单词数量
+			/** 取最大平均词频 */
+			if (ass.a > top.a) top.a = ass.a;
+			/** 取最小标准差 */
+			if (ass.b < top.b) top.b = ass.b;
+			/** 取最大未识别词 */
+			if (ass.c > top.c) top.c = ass.c;
+			/** 取最小语法分数 */
+			if (ass.d < top.d) top.d = ass.d;
+			/** 取最大单词数量 */
+			if (ass.x > top.x) top.x = ass.x;
 		}
 		//debug(top);
 
-		// 评估排名
+		/** 评估排名 */
 		let tops: number[] = [];
 		for (let i = 0, ass: IAssessRow; ass = assess[i]; i++)
 		{
 			tops[i] = 0;
-			// 词数量，越小越好
+			/** 词数量，越小越好 */
 			tops[i] += (top.x - ass.x) * 1.5;
-			// 词总频率，越大越好
+			/** 词总频率，越大越好 */
 			if (ass.a >= top.a) tops[i] += 1;
-			// 词标准差，越小越好
+			/** 词标准差，越小越好 */
 			if (ass.b <= top.b) tops[i] += 1;
-			// 未识别词，越小越好
+			/** 未识别词，越小越好 */
 			tops[i] += (top.c - ass.c);//debug(tops[i]);
-			// 符合语法结构程度，越大越好
+			/** 符合语法结构程度，越大越好 */
 			tops[i] += (ass.d < 0 ? top.d + ass.d : ass.d - top.d) * 1;
 
 			ass.score = tops[i];
@@ -750,7 +712,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 		//const old_method = true;
 		const old_method = false;
 
-		// 取分数最高的
+		/** 取分数最高的 */
 		let curri = 0;
 		let maxs = tops[0];
 		for (let i in tops)
@@ -770,7 +732,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 				 */
 				let a = 0;
 				let b = 0;
-				// 比較未識別詞數量（越少越好）/ Compare unrecognized word count (fewer is better)
+				/** 比較未識別詞數量（越少越好） */
 				if (assess[i].c < assess[curri].c)
 				{
 					a++;
@@ -779,7 +741,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 				{
 					b++;
 				}
-				// 比較詞平均頻率（越高越好）/ Compare average word frequency (higher is better)
+				/** 比較詞平均頻率（越高越好） */
 				if (assess[i].a > assess[curri].a)
 				{
 					a++;
@@ -788,7 +750,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 				{
 					b++;
 				}
-				// 比較詞數量（越少越好）/ Compare word count (fewer is better)
+				/** 比較詞數量（越少越好） */
 				if (assess[i].x < assess[curri].x)
 				{
 					a++;
@@ -797,7 +759,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 				{
 					b++;
 				}
-				// 根據比較結果決定是否更新 / Decide whether to update based on comparison results
+				/** 根據比較結果決定是否更新 */
 				if (a > b)
 				{
 					curri = i as any as number;
@@ -808,7 +770,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 		}
 		//debug('max: i=' + curri + ', s=' + tops[curri]);
 
-		// 釋放參考以協助垃圾回收 / Release references to assist garbage collection
+		/** 釋放參考以協助垃圾回收 */
 		assess = undefined;
 		top = undefined;
 
@@ -817,13 +779,9 @@ export class DictTokenizer extends SubSModuleTokenizer
 
 	/**
 	 * 將單詞按照位置排列
-	 * Arrange Words by Position
 	 *
 	 * 將匹配到的單詞依據其起始位置分組。
 	 * 對於沒有匹配單詞的位置，填補單字詞元以確保所有位置都有對應的詞。
-	 *
-	 * Groups matched words by their starting position.
-	 * For positions without matched words, fills with single-character tokens to ensure all positions have corresponding words.
 	 *
 	 * @param {IWord[]} words - 單詞陣列
 	 * @param {string} text - 原始文本
@@ -836,18 +794,18 @@ export class DictTokenizer extends SubSModuleTokenizer
 		let wordpos: {
 			[index: number]: IWord[];
 		} = {};
-		// 将单词按位置分组
+		/** 将单词按位置分组 */
 		for (let word of words)
 		{
 			wordpos[word.c] = wordpos[word.c] ?? [];
 			wordpos[word.c].push(word);
 		}
-		// 按单字分割文本，填补空缺的位置
+		/** 按单字分割文本，填补空缺的位置 */
 		for (let i = 0; i < text.length; i++)
 		{
 			if (!wordpos[i])
 			{
-				// 以單字作為後備詞元 / Use single character as fallback token
+				/** 以單字作為後備詞元 */
 				wordpos[i] = [{ w: text.charAt(i), c: i, f: 0 }];
 			}
 		}
@@ -857,15 +815,10 @@ export class DictTokenizer extends SubSModuleTokenizer
 
 	/**
 	 * 取所有分支
-	 * Get All Branches
 	 *
 	 * 遞迴生成所有可能的分詞組合（分支）。
 	 * 使用 MAX_CHUNK_COUNT 限制遞迴深度以防止效能問題。
 	 * 特殊處理連字（如「啊啊啊...」）以避免組合爆炸。
-	 *
-	 * Recursively generates all possible segmentation combinations (branches).
-	 * Uses MAX_CHUNK_COUNT to limit recursion depth and prevent performance issues.
-	 * Special handling for repeated characters (e.g., "啊啊啊...") to avoid combinatorial explosion.
 	 *
 	 * @param {{[index: number]: IWord[]}} wordpos - 按位置分組的單詞表
 	 * @param {number} pos - 當前位置
@@ -883,7 +836,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 		 *
 		 * 追加新模式使 MAX_CHUNK_COUNT 遞減來防止無分段長段落的總處理次數過高 由 DEFAULT_MAX_CHUNK_COUNT_MIN 來限制最小值
 		 */
-		// 首次呼叫時初始化 MAX_CHUNK_COUNT / Initialize MAX_CHUNK_COUNT on first call
+		/** 首次呼叫時初始化 MAX_CHUNK_COUNT */
 		if (total_count === 0)
 		{
 			MAX_CHUNK_COUNT = this.MAX_CHUNK_COUNT;
@@ -896,7 +849,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 				MAX_CHUNK_COUNT += 1;
 			}
 		}
-		// 遞迴時逐步減少 MAX_CHUNK_COUNT 以控制複雜度 / Gradually reduce MAX_CHUNK_COUNT during recursion to control complexity
+		/** 遞迴時逐步減少 MAX_CHUNK_COUNT 以控制複雜度 */
 		else if (MAX_CHUNK_COUNT <= this.MAX_CHUNK_COUNT)
 		{
 			MAX_CHUNK_COUNT = Math.max(MAX_CHUNK_COUNT - 1, this.DEFAULT_MAX_CHUNK_COUNT_MIN, DEFAULT_MAX_CHUNK_COUNT_MIN)
@@ -911,7 +864,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 		 *
 		 * 例如: 啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊
 		 */
-		// 偵測連字模式 / Detect repeated character pattern
+		/** 偵測連字模式 */
 		let m: RegExpMatchArray;
 		if (!isUnset(m = text.match(/^((.+)\2{5,})/)))
 		{
@@ -928,7 +881,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 
 			if (s2 !== '')
 			{
-				// 遞迴處理剩餘文字 / Recursively process remaining text
+				/** 遞迴處理剩餘文字 */
 				let chunks = this.getChunks(wordpos, pos + s1.length, s2, total_count, MAX_CHUNK_COUNT);
 
 				for (let ws of chunks)
@@ -975,22 +928,22 @@ export class DictTokenizer extends SubSModuleTokenizer
 			/**
 			 * @FIXME
 			 */
-			// 如果下一個位置沒有詞，表示到達終點 / If no word at next position, reached the end
+			/** 如果下一個位置沒有詞，表示到達終點 */
 			if (!wordpos[nextcur])
 			{
 				ret.push([word]);
 			}
-			// 如果超過處理上限，提前終止遞迴 / If exceeding processing limit, terminate recursion early
+			/** 如果超過處理上限，提前終止遞迴 */
 			else if (total_count > MAX_CHUNK_COUNT)
 			{
-				// do something
+				/** do something */
 
 //				console.log(444, words.slice(i));
 //				console.log(333, word);
 
 				let w1: IWord[] = [word];
 
-				// 直接串接剩餘的詞 / Directly concatenate remaining words
+				/** 直接串接剩餘的詞 */
 				let j = nextcur;
 				while (j in wordpos)
 				{
@@ -1012,7 +965,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 			}
 			else
 			{
-				// 遞迴取得後續分詞組合 / Recursively get subsequent segmentation combinations
+				/** 遞迴取得後續分詞組合 */
 				let t = text.slice(word.w.length);
 
 				let chunks = this.getChunks(wordpos, nextcur, t, total_count, MAX_CHUNK_COUNT );
@@ -1025,7 +978,7 @@ export class DictTokenizer extends SubSModuleTokenizer
 			}
 		}
 
-		// 釋放參考以協助垃圾回收 / Release references to assist garbage collection
+		/** 釋放參考以協助垃圾回收 */
 		words = undefined;
 		wordpos = undefined;
 		m = undefined;
@@ -1038,79 +991,60 @@ export namespace DictTokenizer
 {
 	/**
 	 * 評估行資料結構
-	 * Assessment Row Data Structure
 	 *
 	 * 使用類似 MMSG 的分詞演算法，找出所有分詞可能，主要根據以下幾項來評價：
-	 * Uses MMSG-like segmentation algorithm to find all possible segmentations, mainly evaluated by:
 	 *
-	 * - x：詞數量最少 / Minimum word count
-	 * - a：詞平均頻率最大 / Maximum average word frequency
-	 * - b：每個詞長度標準差最小 / Minimum word length standard deviation
-	 * - c：未識別詞最少 / Minimum unrecognized words
-	 * - d：符合語法結構程度 / Grammatical structure compliance
+	 * - x：詞數量最少
+	 * - a：詞平均頻率最大
+	 * - b：每個詞長度標準差最小
+	 * - c：未識別詞最少
+	 * - d：符合語法結構程度
 	 *
 	 * 取以上幾項綜合排名最好的
-	 * Selects the best comprehensive ranking from the above criteria
 	 */
 	export type IAssessRow = {
 		/**
 		 * 詞數量
-		 * Word Count
 		 *
 		 * 詞數量，越小越好
-		 * Word count, fewer is better
 		 */
 		x: number,
 		/**
 		 * 詞總頻率
-		 * Total Word Frequency
 		 *
 		 * 詞總頻率，越大越好
-		 * Total word frequency, higher is better
 		 */
 		a: number,
 		/**
 		 * 詞標準差
-		 * Word Standard Deviation
 		 *
 		 * 詞標準差，越小越好。每個詞長度標準差最小。
-		 * Word standard deviation, smaller is better. Minimum word length standard deviation.
 		 */
 		b: number,
 		/**
 		 * 未識別詞數量
-		 * Unrecognized Word Count
 		 *
 		 * 未識別詞，越小越好
-		 * Unrecognized words, fewer is better
 		 */
 		c: number,
 		/**
 		 * 語法結構分數
-		 * Grammatical Structure Score
 		 *
 		 * 符合語法結構程度，越大越好。
 		 * 如兩個連續的動詞減分，數詞後面跟量詞加分。
-		 *
-		 * Grammatical structure compliance, higher is better.
-		 * E.g., penalty for consecutive verbs, bonus for numeral followed by quantifier.
 		 */
 		d: number,
 
 		/**
 		 * 結算評分（自動計算）
-		 * Final Score (Auto-calculated)
 		 *
 		 * 由 getTops() 方法自動計算的綜合評分
-		 * Comprehensive score automatically calculated by getTops() method
 		 */
 		score?: number,
 		/**
 		 * 索引位置
-		 * Index Position
 		 *
 		 * 在評估陣列中的索引位置
-		 * Index position in the assessment array
 		 */
 		readonly index?: number,
 	};

@@ -1,9 +1,7 @@
 /**
  * 模組載入模組（擴充版）
- * Module Loading Module (Extended Version)
  *
  * 提供分詞模組的載入功能，支援字串名稱與陣列格式。
- * Provides loading functionality for segmentation modules, supporting string names and array formats.
  */
 
 import { _isIgnoreModules, useModules as _useModules } from './useModules';
@@ -13,17 +11,11 @@ import * as BuildInSubMod from '../../submod';
 
 /**
  * 載入模組（擴充版）
- * Load Module (Extended Version)
  *
  * 支援多種輸入格式的模組載入：
  * - 模組實例物件
  * - 模組名稱字串（從內建模組中查找）
  * - 模組陣列（批次載入）
- *
- * Supports multiple input formats for module loading:
- * - Module instance object
- * - Module name string (looked up from built-in modules)
- * - Module array (batch loading)
  *
  * @template T - 分詞器類型
  * @param {T} me - 分詞器實例
@@ -45,7 +37,7 @@ import * as BuildInSubMod from '../../submod';
  */
 export function useModules<T>(me: T, mod: ISubOptimizer | ISubTokenizer | any | string | (ISubTokenizer | ISubOptimizer | string)[], ...argv)
 {
-	// 處理陣列格式的模組列表 / Handle array format module list
+	/** 處理陣列格式的模組列表 */
 	if (Array.isArray(mod))
 	{
 		mod.forEach(function (m)
@@ -55,17 +47,17 @@ export function useModules<T>(me: T, mod: ISubOptimizer | ISubTokenizer | any | 
 	}
 	else
 	{
-		// 處理字串格式的模組名稱 / Handle string format module name
+		/** 處理字串格式的模組名稱 */
 		if (typeof mod === 'string' && !_isIgnoreModules(me as any, mod, ...argv))
 		{
-			// 從內建模組中取得對應模組 / Get corresponding module from built-in modules
+			/** 從內建模組中取得對應模組 */
 			//mod = require(path.join(__dirname, '../..', 'submod', mod));
 			//mod = require(`../../submod/${mod}`);
 
 			mod = BuildInSubMod[mod]
 		}
 
-		// 呼叫基礎載入函式 / Call base loading function
+		/** 呼叫基礎載入函式 */
 		_useModules(me as any, mod, ...argv)
 	}
 

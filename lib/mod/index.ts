@@ -38,7 +38,7 @@ export enum ENUM_SUBMODS
 	 */
 	ForeignTokenizer = 'ForeignTokenizer',
 
-	// 中文单词识别
+	/** 中文单词识别 */
 
 	/**
 	 * 词典识别
@@ -61,7 +61,7 @@ export enum ENUM_SUBMODS
 	 */
 	//ZhRadicalTokenizer = 'ZhRadicalTokenizer',
 
-	// @todo 优化模块
+	/** @todo 优化模块 */
 
 	/**
 	 * 邮箱地址识别

@@ -1,17 +1,24 @@
 import { Segment } from '../Segment';
 import { IUseDefaultOptionsDicts } from './index';
 
+/**
+ * 載入預設字典集合
+ *
+ * @param segment - 分詞器實例
+ * @param options - 預設字典選項
+ * @returns 分詞器實例
+ */
 export function useDefaultDicts(segment: Segment, options: IUseDefaultOptionsDicts = {})
 {
 	if (!options.nodict)
 	{
-		// 字典文件
+		/** 字典文件 */
 		segment
 		//.loadDict('jieba') <=== bad file
 
 			.loadDict('char')
 
-			// 盘古词典
+			/** 盘古词典 */
 			.loadDict('pangu/phrases')
 			.loadDict('pangu/phrases2')
 			.loadDict('phrases/*')
@@ -30,7 +37,8 @@ export function useDefaultDicts(segment: Segment, options: IUseDefaultOptionsDic
 
 			//.loadDict('pangu/wildcard', 'WILDCARD', true)   // 通配符
 
-			.loadStopwordDict('stopword') // 停止符
+			/** 停止符 */
+			.loadStopwordDict('stopword')
 
 			.loadDict('lazy/dict_synonym')
 
@@ -66,12 +74,20 @@ export function useDefaultDicts(segment: Segment, options: IUseDefaultOptionsDic
 	return segment
 }
 
+/**
+ * 載入預設同義詞字典
+ *
+ * @param segment - 分詞器實例
+ * @param options - 預設字典選項
+ * @returns 分詞器實例
+ */
 export function useDefaultSynonymDict(segment: Segment, options: IUseDefaultOptionsDicts = {})
 {
 	if (!options.nodict)
 	{
 		segment
-		.loadSynonymDict('synonym')   // 同义词
+		/** 同义词 */
+		.loadSynonymDict('synonym')
 		.loadSynonymDict('zht.synonym', false)
 		;
 
@@ -87,6 +103,13 @@ export function useDefaultSynonymDict(segment: Segment, options: IUseDefaultOpti
 	return segment
 }
 
+/**
+ * 載入預設黑名單字典
+ *
+ * @param segment - 分詞器實例
+ * @param options - 預設字典選項
+ * @returns 分詞器實例
+ */
 export function useDefaultBlacklistDict(segment: Segment, options: IUseDefaultOptionsDicts = {})
 {
 	if (!options.nodict)

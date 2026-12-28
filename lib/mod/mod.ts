@@ -32,7 +32,7 @@ export class SModule implements ISModule
 	/**
 	 * 构造函数
 	 *
-	 * @param {Segment} segment - / 分词接口实例
+	 * @param {Segment} segment - 分词接口实例
 	 */
 	constructor(segment: Segment)
 	{
@@ -288,7 +288,7 @@ export class SubSModule implements ISubSModule
 			});
 		}
 
-		// 自动将模块名称添加到调试信息中
+		/** 自动将模块名称添加到调试信息中 */
 		if (this.name)
 		{
 			attr = Object.assign(attr || {});

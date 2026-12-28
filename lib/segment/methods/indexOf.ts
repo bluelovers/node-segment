@@ -1,22 +1,16 @@
 /**
  * 詞語索引搜尋模組
- * Word Index Search Module
  *
  * 在分詞結果中搜尋指定詞語或詞性的位置。
- * Searches for the position of a specified word or part of speech in segmentation results.
  */
 
 import { IWord } from '@novel-segment/types';
 
 /**
  * 在單詞陣列中查找某個單詞或詞性所在的位置
- * Find Position of Word or Part of Speech in Word Array
  *
  * 搜尋分詞結果中指定單詞或詞性的位置。
  * 若傳入字串，則搜尋詞語內容；若傳入數字，則搜尋詞性標記。
- *
- * Searches for the position of a specified word or part of speech in segmentation results.
- * If a string is passed, searches for word content; if a number is passed, searches for part of speech tag.
  *
  * @param {IWord[]} words - 單詞陣列
  * @param {string | number} s - 要查找的單詞或詞性
@@ -37,14 +31,15 @@ import { IWord } from '@novel-segment/types';
  */
 export function indexOf(words: IWord[], s: string | number, cur?: number, ...argv)
 {
-	// 處理無效的開始位置 / Handle invalid starting position
+	/** 處理無效的開始位置 */
 	cur = isNaN(cur) ? 0 : cur;
 
-	// 判斷搜尋欄位：字串搜尋 'w'，數字搜尋 'p'
-	// Determine search field: string searches 'w', number searches 'p'
+	/**
+	 * 判斷搜尋欄位：字串搜尋 'w'，數字搜尋 'p'
+	 */
 	let f = typeof s === 'string' ? 'w' : 'p';
 
-	// 線性搜尋 / Linear search
+	/** 線性搜尋 */
 	while (cur < words.length)
 	{
 		if (words[cur][f] === s) return cur;

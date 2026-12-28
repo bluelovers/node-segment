@@ -5,25 +5,21 @@ import { IDICT, IWord } from '../Segment';
 
 /**
  * 郵箱地址中允許出現的字元
- * Characters Allowed in Email Addresses
  *
- * 參考 / Reference: http://www.cs.tut.fi/~jkorpela/rfc/822addr.html
+ * 參考: http://www.cs.tut.fi/~jkorpela/rfc/822addr.html
  */
 export const _EMAILCHAR = '!"#$%&\'*+-/0123456789=?@ABCDEFGHIJKLMNOPQRSTUVWXYZ^_`abcdefghijklmnopqrstuvwxyz{|}~.'.split('');
 
 /**
  * 郵箱地址字元查找表
- * Email Address Character Lookup Table
  *
  * 用於快速判斷某個字元是否為郵箱地址允許的字元。
- * Used to quickly determine if a character is allowed in email addresses.
  */
 export const EMAILCHAR: IDICT<number> = {};
 for (let i in _EMAILCHAR) EMAILCHAR[_EMAILCHAR[i]] = 1;
 
 /**
  * 郵箱地址識別優化模組
- * Email Address Recognition Optimizer Module
  *
  * 掃描分詞結果，將分散的郵箱地址片段合併為完整的郵箱地址。
  * 主要處理流程：
@@ -32,27 +28,15 @@ for (let i in _EMAILCHAR) EMAILCHAR[_EMAILCHAR[i]] = 1;
  * 3. 尋找郵箱地址的結束位置
  * 4. 將片段合併並標記為 URL 類型
  *
- * Scans segmentation results and merges scattered email address fragments
- * into complete email addresses.
- * Main processing flow:
- * 1. Find email address start position (foreign characters or numbers)
- * 2. Find @ symbol
- * 3. Find email address end position
- * 4. Merge fragments and mark as URL type
- *
  * @author 老雷<leizongmin@gmail.com>
  */
 export class EmailOptimizer extends SubSModuleOptimizer
 {
 	/**
 	 * 對可能是郵箱地址的單詞進行優化
-	 * Optimize Words That May Be Email Addresses
 	 *
 	 * 掃描單詞陣列，識別並合併郵箱地址片段。
 	 * 郵箱地址格式：local-part@domain
-	 *
-	 * Scans word array to identify and merge email address fragments.
-	 * Email address format: local-part@domain
 	 *
 	 * @param {IWord[]} words - 單詞陣列
 	 * @returns {IWord[]} 優化後的單詞陣列
@@ -64,22 +48,24 @@ export class EmailOptimizer extends SubSModuleOptimizer
 
 		let i = 0;
 		let ie = words.length - 1;
-		// 郵箱地址起始位置 / Email address start position
+		/** 郵箱地址起始位置 */
 		let addr_start: boolean | number = false;
-		// 是否已遇到 @ 符號 / Whether @ symbol has been encountered
+		/** 是否已遇到 @ 符號 */
 		let has_at = false;
 
 		while (i < ie)
 		{
 			let word = words[i];
-			// 判斷是否為 ASCII 字元（外文字元或數字）
-			// Check if it's an ASCII character (foreign character or number)
+			/**
+			 * 判斷是否為 ASCII 字元（外文字元或數字）
+			 */
 			let is_ascii = ((word.p === POSTAG.A_NX) ||
 				(word.p === POSTAG.A_M && word.w.charCodeAt(0) < 128))
 				? true : false;
 
-			// 如果是外文字元或者數字，符合電子郵件地址開頭的條件
-			// If it's a foreign character or number, it meets email address start condition
+			/**
+			 * 如果是外文字元或者數字，符合電子郵件地址開頭的條件
+			 */
 			// @ts-ignore
 			if (addr_start === false && is_ascii)
 			{
@@ -89,8 +75,9 @@ export class EmailOptimizer extends SubSModuleOptimizer
 			}
 			else
 			{
-				// 如果遇到@符號，符合第二個條件
-				// If @ symbol is encountered, it meets the second condition
+				/**
+				 * 如果遇到@符號，符合第二個條件
+				 */
 				if (has_at === false && word.w === '@')
 				{
 					has_at = true;
@@ -98,8 +85,9 @@ export class EmailOptimizer extends SubSModuleOptimizer
 					continue;
 				}
 
-			// 如果已經遇到過@符號，且出現了其他字元，則截取郵箱地址
-			// If @ has been encountered and other characters appear, extract email address
+			/**
+			 * 如果已經遇到過@符號，且出現了其他字元，則截取郵箱地址
+			 */
 			if (has_at !== false && words[i - 1].w !== '@' && is_ascii === false && !(word.w in EMAILCHAR))
 			{
 				let mailws = words.slice(addr_start as number, i);
@@ -115,8 +103,7 @@ export class EmailOptimizer extends SubSModuleOptimizer
 				continue;
 			}
 
-				// 如果已經開頭
-				// If already started
+				/** 如果已經開頭 */
 				if (addr_start !== false && (is_ascii || word.w in EMAILCHAR))
 				{
 					i++;
@@ -124,15 +111,13 @@ export class EmailOptimizer extends SubSModuleOptimizer
 				}
 			}
 
-			// 移到下一個詞
-			// Move to next word
+			/** 移到下一個詞 */
 			addr_start = false;
 			has_at = false;
 			i++;
 		}
 
-		// 檢查剩餘部分
-		// Check remaining part
+		/** 檢查剩餘部分 */
 		if (addr_start && has_at && words[ie])
 		{
 			let word = words[ie];
@@ -155,10 +140,8 @@ export class EmailOptimizer extends SubSModuleOptimizer
 
 	/**
 	 * 根據一組單詞生成郵箱地址
-	 * Generate Email Address from Word Array
 	 *
 	 * 將單詞陣列連接成完整的郵箱地址字串。
-	 * Concatenates word array into a complete email address string.
 	 *
 	 * @param {IWord[]} words - 單詞陣列
 	 * @returns {string} 郵箱地址

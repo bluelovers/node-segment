@@ -266,7 +266,7 @@ export class DictOptimizer extends SubSModuleOptimizer
 				{
 					let mw = nw_cache;
 
-					// 若合併後詞在詞典中為名詞，則合併 / Merge if combined word is noun in dictionary
+					/** 若合併後詞在詞典中為名詞，則合併 */
 					if (mw.p & POSTAG.D_N)
 					{
 						this.sliceToken(words, i, 2, {
@@ -481,7 +481,7 @@ export class DictOptimizer extends SubSModuleOptimizer
 
 				let nw_cache: IWord = this._TABLE[nw];
 
-				// 若詞典中無此詞，則建立新的數量詞組合 / If word not in dictionary, create new numeral-quantifier combination
+				/** 若詞典中無此詞，則建立新的數量詞組合 */
 				if (!nw_cache?.p)
 				{
 					let p = this._mergeWordHowManyProp(POSTAG.D_MQ, w3.p, nw_cache?.p);
@@ -504,7 +504,7 @@ export class DictOptimizer extends SubSModuleOptimizer
 				//debug(w1, w2);
 				let i2 = 2;
 				let w4w = '';
-				// 收集後續所有數詞 / Collect all subsequent numerals
+				/** 收集後續所有數詞 */
 				for (let j = i + i2; j < ie; j++)
 				{
 					let w3 = words[j];
@@ -529,7 +529,7 @@ export class DictOptimizer extends SubSModuleOptimizer
 				continue;
 			}
 
-			// 合併東南西北方向詞 / Merge direction words (東南西北)
+			/** 合併東南西北方向詞 */
 			if (DIRECTIONS_REGEXP.test(w1.w))
 			{
 				if (DIRECTIONS_REGEXP.test(w2.w))
@@ -546,7 +546,7 @@ export class DictOptimizer extends SubSModuleOptimizer
 						m: [w1, w2],
 					});
 
-					// 確保詞性包含方向詞標籤 / Ensure POS includes direction tag
+					/** 確保詞性包含方向詞標籤 */
 					mw.p = mw.p | POSTAG.D_F;
 
 					this.sliceToken(words, i, 2, mw, true, {
@@ -558,17 +558,16 @@ export class DictOptimizer extends SubSModuleOptimizer
 				}
 			}
 
-			// 移到下一個詞 / Move to next word
+			/** 移到下一個詞 */
 			i++;
 		}
 
-		// 針對組合數字後無法識別新組合的數字問題，需要重新掃描一次 / Re-scan to handle new numeric words created by combinations
+		/** 針對組合數字後無法識別新組合的數字問題，需要重新掃描一次 */
 		return is_not_first === true ? words : this.doOptimize(words, true);
 	}
 
 	/**
 	 * 合併數詞與量詞的詞性
-	 * Merge Numeral and Quantifier POS
 	 *
 	 * 根據量詞和詞典中詞彙的詞性，決定數量詞的最終詞性。
 	 * 若詞典中已有該詞，則保留其詞性並加上數量詞標籤。
@@ -586,24 +585,24 @@ export class DictOptimizer extends SubSModuleOptimizer
 	 */
 	_mergeWordHowManyProp(p: number, p2: number, p3?: number)
 	{
-		// 若詞典中有該詞，保留其詞性並加上數量詞標籤 / If word in dictionary, preserve its POS and add numeral-quantifier tag
+		/** 若詞典中有該詞，保留其詞性並加上數量詞標籤 */
 		if (p3)
 		{
 			p = p3 | this._POSTAG.D_MQ;
 		}
 		else
 		{
-			// 若量詞包含時間詞性，則添加時間標籤 / Add time tag if quantifier has time POS
+			/** 若量詞包含時間詞性，則添加時間標籤 */
 			if (p2 & this._POSTAG.D_T)
 			{
 				p = p | this._POSTAG.D_T;
 			}
-			// 若量詞包含名詞詞性，則添加名詞標籤 / Add noun tag if quantifier has noun POS
+			/** 若量詞包含名詞詞性，則添加名詞標籤 */
 			if (p2 & this._POSTAG.D_N)
 			{
 				p = p | this._POSTAG.D_N;
 			}
-			// 若量詞包含動詞詞性，則添加動詞標籤 / Add verb tag if quantifier has verb POS
+			/** 若量詞包含動詞詞性，則添加動詞標籤 */
 			if (p2 & this._POSTAG.D_V)
 			{
 				p = p | this._POSTAG.D_V;

@@ -1,19 +1,15 @@
 /**
  * 文字預處理模組
- * Text Preprocessing Module
  *
  * 將輸入文字轉換為標準化格式。
- * Converts input text to a normalized format.
  */
 
 import { crlf } from 'crlf-normalize';
 
 /**
  * 取得標準化的文字內容
- * Get Normalized Text Content
  *
  * 將 Buffer 或字串轉換為純文字字串，並統一換行符為 LF。
- * Converts Buffer or string to plain text string and normalizes line endings to LF.
  *
  * @param {string | Buffer} text - 輸入文字或 Buffer
  * @returns {string} 標準化後的文字字串
@@ -23,7 +19,7 @@ export function _get_text(text: string | Buffer): string
 {
 	try
 	{
-		// 將 Buffer 轉換為字串 / Convert Buffer to string
+		/** 將 Buffer 轉換為字串 */
 		if (Buffer.isBuffer(text))
 		{
 			text = text.toString();
@@ -33,13 +29,13 @@ export function _get_text(text: string | Buffer): string
 	{}
 	finally
 	{
-		// 驗證輸入類型 / Validate input type
+		/** 驗證輸入類型 */
 		if (typeof text !== 'string')
 		{
 			throw new TypeError(`text must is string or Buffer`)
 		}
 
-		// 統一換行符為 LF / Normalize line endings to LF
+		/** 統一換行符為 LF */
 		text = crlf(text);
 	}
 

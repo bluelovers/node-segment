@@ -1,9 +1,7 @@
 /**
  * 模組列表處理模組
- * Module List Processing Module
  *
  * 根據選項將模組分類為啟用與停用兩組。
- * Categorizes modules into enabled and disabled groups based on options.
  */
 
 import { IOptionsDoSegment } from '../types';
@@ -13,10 +11,8 @@ import { Segment } from '../../Segment';
 
 /**
  * 列出啟用與停用的模組
- * List Enabled and Disabled Modules
  *
  * 根據 disableModules 選項將已載入的模組分類為啟用與停用兩組。
- * Categorizes loaded modules into enabled and disabled groups based on the disableModules option.
  *
  * @param {Segment["modules"]} modules - 模組集合
  * @param {IOptionsDoSegment} options - 分詞選項
@@ -34,7 +30,7 @@ import { Segment } from '../../Segment';
  */
 export function listModules(modules: Segment["modules"], options: IOptionsDoSegment)
 {
-	// 初始化結果結構 / Initialize result structure
+	/** 初始化結果結構 */
 	let ret = {
 		enable: {
 			tokenizer: [] as ISubTokenizer[],
@@ -46,16 +42,16 @@ export function listModules(modules: Segment["modules"], options: IOptionsDoSegm
 		},
 	};
 
-	// 若有停用模組設定 / If there are disabled module settings
+	/** 若有停用模組設定 */
 	if (options?.disableModules)
 	{
-		// 處理分詞模組 / Process tokenizer modules
+		/** 處理分詞模組 */
 		modules.tokenizer
 			.forEach(function (mod)
 			{
 				let bool: boolean;
 
-				// 檢查模組名稱是否在停用列表中 / Check if module name is in disable list
+				/** 檢查模組名稱是否在停用列表中 */
 				if (mod.name)
 				{
 					if (options.disableModules.includes(mod.name))
@@ -71,18 +67,18 @@ export function listModules(modules: Segment["modules"], options: IOptionsDoSegm
 					}
 				}
 
-				// 根據狀態加入對應列表 / Add to corresponding list based on status
+				/** 根據狀態加入對應列表 */
 				ret[bool ? 'disable' : 'enable'].tokenizer.push(mod);
 			})
 		;
 
-		// 處理優化模組 / Process optimizer modules
+		/** 處理優化模組 */
 		modules.optimizer
 			.forEach(function (mod)
 			{
 				let bool: boolean;
 
-				// 檢查模組名稱是否在停用列表中 / Check if module name is in disable list
+				/** 檢查模組名稱是否在停用列表中 */
 				if (mod.name)
 				{
 					if (options.disableModules.includes(mod.name))
@@ -98,14 +94,14 @@ export function listModules(modules: Segment["modules"], options: IOptionsDoSegm
 					}
 				}
 
-				// 根據狀態加入對應列表 / Add to corresponding list based on status
+				/** 根據狀態加入對應列表 */
 				ret[bool ? 'disable' : 'enable'].optimizer.push(mod);
 			})
 		;
 	}
 	else
 	{
-		// 無停用設定時，所有模組皆為啟用 / When no disable settings, all modules are enabled
+		/** 無停用設定時，所有模組皆為啟用 */
 		ret.enable.tokenizer = modules.tokenizer.slice();
 		ret.enable.optimizer = modules.optimizer.slice();
 	}

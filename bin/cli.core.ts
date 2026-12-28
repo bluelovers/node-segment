@@ -1,16 +1,12 @@
 /**
  * CLI Core - CLI 核心邏輯，用於分詞測試
- * CLI Core - CLI core logic for segmentation testing
- *
- * Provides core functionality for CLI-based segmentation testing,
- * designed for AI agent automation.
  *
  * @module novel-segment-cli/core
  */
 
-// =============================================================================
-// Module Imports Section
-// =============================================================================
+/** ============================================================================= */
+/** Module Imports Section */
+/** ============================================================================= */
 
 import { readFileSync, writeFileSync } from 'fs-extra';
 import { join } from 'upath2';
@@ -26,85 +22,73 @@ import {
 	lazyMatchSynonym001Not,
 } from '@novel-segment/assert';
 
-// =============================================================================
-// Type Definitions
-// =============================================================================
+/** ============================================================================= */
+/** Type Definitions */
+/** ============================================================================= */
 
 /**
  * 匹配結果介面
- * Match result interface
  */
 export interface IMatchResults
 {
 	/**
 	 * 完全匹配預期結果（若無預期值則為 null）
-	 * Full match with expected result (null if no expected provided)
 	 */
 	matchExpectedFull: boolean | null;
 
 	/**
 	 * 有序包含匹配（若無預期詞彙則為 null）
-	 * Ordered contains match (null if no expected words provided)
 	 */
 	matchExpectedContains: boolean | null;
 
 	/**
 	 * 反向匹配 - 不應包含（若無預期詞彙則為 null）
-	 * Negative match - should not contain (null if no expected words provided)
 	 */
 	matchExpectedContainsNot: boolean | null;
 
 	/**
 	 * 同義詞匹配 - 應包含字詞（若無預期詞彙則為 null）
-	 * Synonym match - should contain words (null if no expected words provided)
 	 */
 	matchExpectedIndexOf: boolean | null;
 
 	/**
 	 * 同義詞反向匹配 - 不應包含字詞（若無預期詞彙則為 null）
-	 * Synonym negative match - should not contain words (null if no expected words provided)
 	 */
 	matchExpectedIndexOfNot: boolean | null;
 }
 
 /**
  * CLI 選項介面
- * CLI options interface
  */
 export interface ICliOptions
 {
 	/**
 	 * 要分詞的文字內容
-	 * Text content to segment
 	 */
 	text?: string;
 
 	/**
 	 * 要讀取文字的檔案路徑
-	 * File path to read text from
 	 */
 	file?: string;
 
 	/**
 	 * 預期的分詞結果，用於完全比對
-	 * Expected segmentation result for full comparison
 	 */
 	expectedFull?: string;
 
 	/**
 	 * 要讀取預期結果的檔案路徑
-	 * File path to read expected result from
 	 */
 	expectedFullFile?: string;
 
 	/**
 	 * 預期應該包含的詞彙陣列（有序匹配）
-	 * Expected words array for ordered contains match
-	 * 
+	 *
 	 * @example
 	 * // 簡單字串陣列
 	 * ['會議', '回京']
-	 * 
+	 *
 	 * @example
 	 * // 支援多選一的陣列
 	 * ['會議', ['回京', '回去']]
@@ -113,169 +97,141 @@ export interface ICliOptions
 
 	/**
 	 * 預期不應該包含的詞彙陣列（反向匹配）
-	 * Expected words array that should NOT be contained
 	 */
 	expectedContainsNot?: (string | string[])[];
 
 	/**
 	 * 預期轉換後應該包含的字詞（同義詞匹配）
-	 * Expected words that should exist after synonym transformation
 	 */
 	expectedIndexOf?: (string | string[])[];
 
 	/**
 	 * 預期轉換後不應該包含的字詞（同義詞反向匹配）
-	 * Expected words that should NOT exist after synonym transformation
 	 */
 	expectedIndexOfNot?: (string | string[])[];
 
 	/**
 	 * 輸出格式：'json' 或 'text'
-	 * Output format: 'json' or 'text'
 	 */
 	outputFormat?: 'json' | 'text';
 
 	/**
 	 * 輸出 JSON 結果的檔案路徑
-	 * File path to write JSON result
 	 */
 	outputFile?: string;
 
 	/**
 	 * 靜默模式 - 僅輸出結果
-	 * Quiet mode - only output result
 	 */
 	quiet?: boolean;
 
 	/**
 	 * 逐行除錯模式
-	 * Line-by-line debug mode
 	 */
 	debugEach?: boolean;
 
 	/**
 	 * 額外的字典項目
-	 * Additional dictionary entries
 	 */
 	dictEntries?: Parameters<TableDict['add']>[];
 
 	/**
 	 * 額外的同義詞項目
-	 * Additional synonym entries
 	 */
 	synonymEntries?: Parameters<TableDictSynonym['add']>[];
 
 	/**
 	 * 黑名單詞彙
-	 * Blacklist words
 	 */
 	blacklistWords?: string[];
 }
 
 /**
  * 測試結果介面
- * Test result interface
  */
 export interface ITestResult
 {
 	/**
 	 * 測試是否通過
-	 * Whether the test passed
 	 */
 	success: boolean;
 
 	/**
 	 * 分詞後文字是否變更
-	 * Whether the text was changed after segmentation
 	 */
 	changed: boolean;
 
 	/**
 	 * 各種匹配結果
-	 * Various match results
 	 */
 	matchResults: IMatchResults;
 
 	/**
 	 * 分詞結果陣列
-	 * Segmentation result array
 	 */
 	result: IWordDebug[];
 
 	/**
 	 * 分詞後的文字輸出
-	 * Segmented text output
 	 */
 	outputText: string;
 
 	/**
 	 * 分詞結果的文字陣列
-	 * Segmentation result as string array
 	 */
 	outputWords: string[];
 
 	/**
 	 * 狀態訊息
-	 * Status message
 	 */
 	message: string;
 
 	/**
 	 * 錯誤訊息（若有）
-	 * Error message (if any)
 	 */
 	error?: string;
 
 	/**
 	 * 差異詳情（若有差異）
-	 * Diff details (if there are differences)
 	 */
 	diff?: {
 		/**
 		 * 預期文字
-		 * Expected text
 		 */
 		expected: string;
 
 		/**
 		 * 實際文字
-		 * Actual text
 		 */
 		actual: string;
 
 		/**
 		 * 差異位置
-		 * Diff positions
 		 */
 		positions?: IDiffPosition[];
 	};
 
 	/**
 	 * 匹配失敗詳情
-	 * Match failure details
 	 */
 	matchFailures?: {
 		/**
 		 * 有序包含匹配失敗的詞彙
-		 * Words that failed ordered contains match
 		 */
 		contains?: string[];
 
 		/**
 		 * 反向匹配失敗的詞彙（不應出現但出現了）
-		 * Words that failed negative match (should not appear but did)
 		 */
 		containsNot?: string[];
 
 		/**
 		 * 同義詞匹配失敗的詞彙
-		 * Words that failed synonym match
 		 */
 		indexOf?: string[];
 
 		/**
 		 * 同義詞反向匹配失敗的詞彙
-		 * Words that failed synonym negative match
 		 */
 		indexOfNot?: string[];
 	};
@@ -283,50 +239,43 @@ export interface ITestResult
 
 /**
  * 差異位置介面
- * Diff position interface
  */
 export interface IDiffPosition
 {
 	/**
 	 * 起始位置
-	 * Start position
 	 */
 	start: number;
 
 	/**
 	 * 結束位置
-	 * End position
 	 */
 	end: number;
 
 	/**
 	 * 預期的字元
-	 * Expected character(s)
 	 */
 	expected: string;
 
 	/**
 	 * 實際的字元
-	 * Actual character(s)
 	 */
 	actual: string;
 }
 
-// =============================================================================
-// Core Functions
-// =============================================================================
+/** ============================================================================= */
+/** Core Functions */
+/** ============================================================================= */
 
 /**
  * 執行分詞測試
- * Execute segmentation test
  *
  * @param options - CLI 選項
  * @returns 測試結果
  */
 export async function demoSegmentTestCore(options: ICliOptions): Promise<ITestResult>
 {
-	// 若有提供檔案則從檔案讀取文字
-	// Read text from file if provided
+	/** 若有提供檔案則從檔案讀取文字 */
 	let text = options.text;
 	if (options.file)
 	{
@@ -340,8 +289,7 @@ export async function demoSegmentTestCore(options: ICliOptions): Promise<ITestRe
 		}
 	}
 
-	// 若有提供檔案則從檔案讀取預期結果
-	// Read expected result from file if provided
+	/** 若有提供檔案則從檔案讀取預期結果 */
 	let expected = options.expectedFull;
 	if (options.expectedFullFile)
 	{
@@ -355,8 +303,7 @@ export async function demoSegmentTestCore(options: ICliOptions): Promise<ITestRe
 		}
 	}
 
-	// 驗證文字輸入
-	// Validate text input
+	/** 驗證文字輸入 */
 	if (!text || text.trim().length === 0)
 	{
 		return createErrorResult('No text provided for segmentation', 'No text provided for segmentation');
@@ -364,8 +311,7 @@ export async function demoSegmentTestCore(options: ICliOptions): Promise<ITestRe
 
 	try
 	{
-		// 執行分詞
-		// Execute segmentation
+		/** 執行分詞 */
 		const coreResult = demoSegmentCacheCore(
 			options.file,
 			text,
@@ -382,8 +328,7 @@ export async function demoSegmentTestCore(options: ICliOptions): Promise<ITestRe
 		const { ret, output_text, changed } = coreResult;
 		const outputWords = ret.map(w => w.w);
 
-		// 初始化匹配結果
-		// Initialize match results
+		/** 初始化匹配結果 */
 		const matchResults: IMatchResults = {
 			matchExpectedFull: null,
 			matchExpectedContains: null,
@@ -394,8 +339,7 @@ export async function demoSegmentTestCore(options: ICliOptions): Promise<ITestRe
 
 		const matchFailures: ITestResult['matchFailures'] = {};
 
-		// 完全匹配比較
-		// Full match comparison
+		/** 完全匹配比較 */
 		let diff: ITestResult['diff'] = undefined;
 		if (expected !== undefined && expected !== null)
 		{
@@ -414,8 +358,7 @@ export async function demoSegmentTestCore(options: ICliOptions): Promise<ITestRe
 			}
 		}
 
-		// 有序包含匹配
-		// Ordered contains match
+		/** 有序包含匹配 */
 		if (options.expectedContains && options.expectedContains.length > 0)
 		{
 			const result = checkOrderedContains(outputWords, options.expectedContains);
@@ -426,8 +369,7 @@ export async function demoSegmentTestCore(options: ICliOptions): Promise<ITestRe
 			}
 		}
 
-		// 反向匹配（不應包含）
-		// Negative match (should not contain)
+		/** 反向匹配（不應包含） */
 		if (options.expectedContainsNot && options.expectedContainsNot.length > 0)
 		{
 			const result = checkOrderedContainsNot(outputWords, options.expectedContainsNot);
@@ -438,8 +380,7 @@ export async function demoSegmentTestCore(options: ICliOptions): Promise<ITestRe
 			}
 		}
 
-		// 同義詞匹配（字串包含）
-		// Synonym match (string contains)
+		/** 同義詞匹配（字串包含） */
 		if (options.expectedIndexOf && options.expectedIndexOf.length > 0)
 		{
 			const result = checkIndexOf(output_text, options.expectedIndexOf);
@@ -450,8 +391,7 @@ export async function demoSegmentTestCore(options: ICliOptions): Promise<ITestRe
 			}
 		}
 
-		// 同義詞反向匹配（字串不應包含）
-		// Synonym negative match (string should not contain)
+		/** 同義詞反向匹配（字串不應包含） */
 		if (options.expectedIndexOfNot && options.expectedIndexOfNot.length > 0)
 		{
 			const result = checkIndexOfNot(output_text, options.expectedIndexOfNot);
@@ -462,12 +402,10 @@ export async function demoSegmentTestCore(options: ICliOptions): Promise<ITestRe
 			}
 		}
 
-		// 判定是否成功
-		// Determine success
+		/** 判定是否成功 */
 		const success = calculateSuccess(matchResults, changed);
 
-		// 建立訊息
-		// Build message
+		/** 建立訊息 */
 		const message = buildMessage(matchResults, changed);
 
 		const result: ITestResult = {
@@ -482,8 +420,7 @@ export async function demoSegmentTestCore(options: ICliOptions): Promise<ITestRe
 			matchFailures: Object.keys(matchFailures).length > 0 ? matchFailures : undefined,
 		};
 
-		// 若有指定輸出檔案，寫入 JSON 結果
-		// Write JSON result to file if specified
+		/** 若有指定輸出檔案，寫入 JSON 結果 */
 		if (options.outputFile)
 		{
 			try
@@ -506,7 +443,6 @@ export async function demoSegmentTestCore(options: ICliOptions): Promise<ITestRe
 
 /**
  * 建立錯誤結果
- * Create error result
  */
 function createErrorResult(message: string, error: string): ITestResult
 {
@@ -530,10 +466,8 @@ function createErrorResult(message: string, error: string): ITestResult
 
 /**
  * 有序包含匹配檢查
- * Check ordered contains match
- * 
+ *
  * 驗證斷詞結果是否按順序包含指定的詞彙。
- * Verifies if segmentation results contain specified words in order.
  */
 function checkOrderedContains(
 	actual: string[],
@@ -547,8 +481,7 @@ function checkOrderedContains(
 	}
 	catch (error)
 	{
-		// 匹配失敗，計算失敗的詞彙
-		// Match failed, calculate failed words
+		/** 匹配失敗，計算失敗的詞彙 */
 		const failedWords = findFailedWords(actual, expected);
 		return { matched: false, failedWords };
 	}
@@ -556,7 +489,6 @@ function checkOrderedContains(
 
 /**
  * 找出匹配失敗的詞彙
- * Find failed words in match
  */
 function findFailedWords(
 	actual: string[],
@@ -573,8 +505,7 @@ function findFailedWords(
 
 		if (Array.isArray(exp))
 		{
-			// 多選一：找最接近的匹配
-			// Multiple choices: find the closest match
+			/** 多選一：找最接近的匹配 */
 			for (const word of exp)
 			{
 				const idx = actual.indexOf(word, currentIndex + 1);
@@ -587,8 +518,7 @@ function findFailedWords(
 		}
 		else
 		{
-			// 單一字串
-			// Single string
+			/** 單一字串 */
 			foundIndex = actual.indexOf(exp, currentIndex + 1);
 			found = foundIndex > currentIndex;
 		}
@@ -608,10 +538,8 @@ function findFailedWords(
 
 /**
  * 反向匹配檢查（不應包含）
- * Check negative match (should not contain)
- * 
+ *
  * 驗證斷詞結果不應按順序包含指定的詞彙組合。
- * Verifies that segmentation results should not contain specified word combinations in order.
  */
 function checkOrderedContainsNot(
 	actual: string[],
@@ -625,8 +553,7 @@ function checkOrderedContainsNot(
 	}
 	catch (error)
 	{
-		// 匹配失敗（找到了不應該存在的組合）
-		// Match failed (found combination that should not exist)
+		/** 匹配失敗（找到了不應該存在的組合） */
 		const failedWords = findFailedWordsNot(actual, expected);
 		return { matched: false, failedWords };
 	}
@@ -634,7 +561,6 @@ function checkOrderedContainsNot(
 
 /**
  * 找出反向匹配失敗的詞彙（不應出現但出現了）
- * Find failed words in negative match (should not appear but did)
  */
 function findFailedWordsNot(
 	actual: string[],
@@ -651,8 +577,7 @@ function findFailedWordsNot(
 
 		if (Array.isArray(exp))
 		{
-			// 多選一：找最接近的匹配
-			// Multiple choices: find the closest match
+			/** 多選一：找最接近的匹配 */
 			for (const word of exp)
 			{
 				const idx = actual.indexOf(word, currentIndex + 1);
@@ -665,8 +590,7 @@ function findFailedWordsNot(
 		}
 		else
 		{
-			// 單一字串
-			// Single string
+			/** 單一字串 */
 			foundIndex = actual.indexOf(exp, currentIndex + 1);
 			found = foundIndex > currentIndex;
 		}
@@ -683,10 +607,8 @@ function findFailedWordsNot(
 
 /**
  * 同義詞匹配檢查（字串包含）
- * Check synonym match (string contains)
- * 
+ *
  * 驗證轉換後的字串是否包含預期的詞彙。
- * Verifies if the string after transformation contains expected words.
  */
 function checkIndexOf(
 	actual: string,
@@ -700,8 +622,7 @@ function checkIndexOf(
 	}
 	catch (error)
 	{
-		// 匹配失敗，計算失敗的詞彙
-		// Match failed, calculate failed words
+		/** 匹配失敗，計算失敗的詞彙 */
 		const failedWords = findFailedIndexOf(actual, expected);
 		return { matched: false, failedWords };
 	}
@@ -709,7 +630,6 @@ function checkIndexOf(
 
 /**
  * 找出同義詞匹配失敗的詞彙
- * Find failed words in synonym match
  */
 function findFailedIndexOf(
 	actual: string,
@@ -726,8 +646,7 @@ function findFailedIndexOf(
 
 		if (Array.isArray(exp))
 		{
-			// 多選一
-			// Multiple choices
+			/** 多選一 */
 			for (const word of exp)
 			{
 				const idx = actual.indexOf(word, currentPosition);
@@ -740,16 +659,14 @@ function findFailedIndexOf(
 		}
 		else
 		{
-			// 單一字串
-			// Single string
+			/** 單一字串 */
 			foundPosition = actual.indexOf(exp, currentPosition);
 			found = foundPosition >= currentPosition;
 		}
 
 		if (found)
 		{
-			// 更新位置，跳過已匹配的詞彙長度
-			// Update position, skip matched word length
+			/** 更新位置，跳過已匹配的詞彙長度 */
 			const matchedWord = Array.isArray(exp) 
 				? exp.find(w => actual.indexOf(w, currentPosition) === foundPosition) 
 				: exp;
@@ -766,10 +683,8 @@ function findFailedIndexOf(
 
 /**
  * 同義詞反向匹配檢查（字串不應包含）
- * Check synonym negative match (string should not contain)
- * 
+ *
  * 驗證轉換後的字串不應包含特定的詞彙。
- * Verifies that the string after transformation does not contain specific words.
  */
 function checkIndexOfNot(
 	actual: string,
@@ -783,8 +698,7 @@ function checkIndexOfNot(
 	}
 	catch (error)
 	{
-		// 匹配失敗（找到了不應該存在的詞彙）
-		// Match failed (found words that should not exist)
+		/** 匹配失敗（找到了不應該存在的詞彙） */
 		const failedWords = findFailedIndexOfNot(actual, expected);
 		return { matched: false, failedWords };
 	}
@@ -792,7 +706,6 @@ function checkIndexOfNot(
 
 /**
  * 找出同義詞反向匹配失敗的詞彙（不應出現但出現了）
- * Find failed words in synonym negative match (should not appear but did)
  */
 function findFailedIndexOfNot(
 	actual: string,
@@ -805,8 +718,7 @@ function findFailedIndexOfNot(
 	{
 		if (Array.isArray(exp))
 		{
-			// 多選一：任何一個找到都算失敗
-			// Multiple choices: any match is a failure
+			/** 多選一：任何一個找到都算失敗 */
 			for (const word of exp)
 			{
 				if (actual.includes(word))
@@ -818,8 +730,7 @@ function findFailedIndexOfNot(
 		}
 		else
 		{
-			// 單一字串
-			// Single string
+			/** 單一字串 */
 			if (actual.includes(exp))
 			{
 				failedWords.push(exp);
@@ -832,20 +743,17 @@ function findFailedIndexOfNot(
 
 /**
  * 計算整體成功狀態
- * Calculate overall success status
  */
 function calculateSuccess(matchResults: IMatchResults, changed: boolean): boolean
 {
-	// 如果有任何匹配測試失敗，則整體失敗
-	// If any match test fails, overall fails
+	/** 如果有任何匹配測試失敗，則整體失敗 */
 	if (matchResults.matchExpectedFull === false) return false;
 	if (matchResults.matchExpectedContains === false) return false;
 	if (matchResults.matchExpectedContainsNot === false) return false;
 	if (matchResults.matchExpectedIndexOf === false) return false;
 	if (matchResults.matchExpectedIndexOfNot === false) return false;
 
-	// 如果沒有任何匹配測試，則根據是否變更來判定
-	// If no match tests, determine by whether changed
+	/** 如果沒有任何匹配測試，則根據是否變更來判定 */
 	if (matchResults.matchExpectedFull === null &&
 		matchResults.matchExpectedContains === null &&
 		matchResults.matchExpectedContainsNot === null &&
@@ -855,14 +763,12 @@ function calculateSuccess(matchResults: IMatchResults, changed: boolean): boolea
 		return !changed;
 	}
 
-	// 所有執行的匹配測試都通過
-	// All executed match tests passed
+	/** 所有執行的匹配測試都通過 */
 	return true;
 }
 
 /**
  * 建立狀態訊息
- * Build status message
  */
 function buildMessage(matchResults: IMatchResults, changed: boolean): string
 {
@@ -915,9 +821,6 @@ function buildMessage(matchResults: IMatchResults, changed: boolean): string
 
 /**
  * 正規化文字以進行比較
- * Normalize text for comparison
- *
- * Removes leading/trailing whitespace and normalizes line endings.
  *
  * @param text - 要正規化的文字
  * @returns 正規化後的文字
@@ -927,14 +830,16 @@ export function normalizeText(text: string): string
 	if (!text) return '';
 
 	return text
-		.replace(/^\s+|\s+$/g, '')  // Remove leading/trailing whitespace
-		.replace(/\r\n/g, '\n')      // Normalize line endings
-		.replace(/\r/g, '\n');       // Normalize remaining CR
+		/** 移除前後空白 */
+		.replace(/^\s+|\s+$/g, '')
+		/** 統一換行符號為 \n */
+		.replace(/\r\n/g, '\n')
+		/** 移除剩餘的 CR */
+		.replace(/\r/g, '\n');
 }
 
 /**
  * 找出兩個字串之間的差異位置
- * Find diff positions between two strings
  *
  * @param expected - 預期字串
  * @param actual - 實際字串
@@ -953,8 +858,7 @@ export function findDiffPositions(expected: string, actual: string): IDiffPositi
 
 		if (expChar !== actChar)
 		{
-			// 找出差異的範圍
-			// Find the extent of the difference
+			/** 找出差異的範圍 */
 			let start = i;
 			let expDiff = '';
 			let actDiff = '';
@@ -984,13 +888,9 @@ export function findDiffPositions(expected: string, actual: string): IDiffPositi
 
 /**
  * 建立供 AI 代理使用的測試結果
- * Create test result for AI agent consumption
- *
- * This function provides a simplified interface for AI agents to test
- * segmentation and get structured results.
  *
  * @param text - 要分詞的文字
- * @param expectedFull - 預期結果（選填）/ Expected result (optional)
+ * @param expectedFull - 預期結果（選填）
  * @param options - 其他選項
  * @returns 測試結果
  */

@@ -1,9 +1,7 @@
 /**
  * 模組載入模組
- * Module Loading Module
  *
  * 提供分詞模組的載入與註冊功能。
- * Provides loading and registration functionality for segmentation modules.
  */
 
 import SegmentCore from '../core';
@@ -12,10 +10,8 @@ import { ISubTokenizer } from '../../mod/Tokenizer';
 
 /**
  * 檢查模組是否應被忽略
- * Check if Module Should Be Ignored
  *
  * 判斷模組是否在停用列表中。
- * Determines if the module is in the disabled list.
  *
  * @template T - 分詞器類型
  * @param {T} me - 分詞器實例
@@ -30,10 +26,8 @@ export function _isIgnoreModules<T extends SegmentCore>(me: T, mod: ISubOptimize
 
 /**
  * 輸出模組忽略警告
- * Output Module Ignore Warning
  *
  * 當嘗試載入已停用的模組時輸出警告訊息。
- * Outputs a warning message when attempting to load a disabled module.
  *
  * @param {any} mod - 被忽略的模組
  */
@@ -44,10 +38,8 @@ export function _warnIgnoreModules(mod)
 
 /**
  * 載入模組
- * Load Module
  *
  * 初始化並註冊分詞模組到分詞器中。
- * Initializes and registers a segmentation module to the segmenter.
  *
  * @template T - 分詞器類型
  * @param {T} me - 分詞器實例
@@ -58,14 +50,14 @@ export function _warnIgnoreModules(mod)
  */
 export function useModules<T>(me: T, mod: ISubOptimizer | ISubTokenizer | any, ...argv)
 {
-	// 檢查是否應忽略此模組 / Check if this module should be ignored
+	/** 檢查是否應忽略此模組 */
 	if (_isIgnoreModules(me as any, mod, ...argv))
 	{
 		_warnIgnoreModules(mod)
 	}
 	else
 	{
-		// 初始化並註冊模組 / Initialize and register module
+		/** 初始化並註冊模組 */
 		let c = mod.init(me, ...argv);
 
 		if (typeof c !== 'undefined')
@@ -73,13 +65,13 @@ export function useModules<T>(me: T, mod: ISubOptimizer | ISubTokenizer | any, .
 			mod = c;
 		}
 
-		// 驗證模組類型 / Validate module type
+		/** 驗證模組類型 */
 		if (!['tokenizer', 'optimizer'].includes(mod.type))
 		{
 			throw new TypeError(`not a valid module, ${mod}`)
 		}
 
-		// 將模組加入對應列表 / Add module to corresponding list
+		/** 將模組加入對應列表 */
 		// @ts-ignore
 		me.modules[mod.type].push(mod);
 	}
