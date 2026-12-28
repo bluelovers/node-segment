@@ -3,10 +3,10 @@
  */
 
 import { crlf } from 'crlf-normalize';
-import * as FastGlob from '@bluelovers/fast-glob';
+import { async as globAsync } from 'fast-glob';
 import * as path from 'path';
 import * as fs from 'fs-extra';
-import Promise = require('bluebird');
+import Bluebird from 'bluebird';
 import Segment, { POSTAG } from '../index';
 import { useDefault, getDefaultModList } from '../lib';
 import { debug_token } from '../lib/util';
@@ -59,8 +59,8 @@ db_dict
 	//.add(['錯字', POSTAG.BAD, 0])
 ;
 
-Promise
-	.resolve(FastGlob([
+Bluebird
+	.resolve(globAsync([
 
 	'**/*.txt',
 
@@ -71,12 +71,12 @@ Promise
 ], {
 	cwd: cwd,
 	//absolute: true,
-}) as any as Promise<string[]>)
+}) as any as Bluebird<string[]>)
 	.tap(function (ls)
 	{
 		if (ls.length == 0)
 		{
-			return Promise.reject(`沒有搜尋到任何檔案 請檢查搜尋條件`);
+			return Bluebird.reject(`沒有搜尋到任何檔案 請檢查搜尋條件`);
 		}
 	})
 	.then(async function (ls)
@@ -86,7 +86,7 @@ Promise
 
 		console.log(`all file ${ls.length}`);
 
-		let rs = await Promise.mapSeries(ls, async function (file)
+		let rs = await Bluebird.mapSeries(ls, async function (file)
 		{
 			let label = file;
 
