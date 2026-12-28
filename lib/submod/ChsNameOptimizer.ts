@@ -128,7 +128,7 @@ export class ChsNameOptimizer extends SubSModuleOptimizer
 	 * 只有新詞屬於人名或未知詞時才會合併；
 	 * 此方法用於過濾掉已有明確詞性且非人名的詞組。
 	 *
-	 * @template W - 詞的類型，可以是字串或字串陣列 / Word type, can be string or string array
+	 * @template W - 詞的類型，可以是字串或字串陣列
 	 * @param {W} ws - 詞或詞陣列
 	 * @param {Function} [cb] - 回調函數，可自訂處理邏輯
 	 * @returns {IWord | boolean | void} 驗證結果
@@ -190,7 +190,7 @@ export class ChsNameOptimizer extends SubSModuleOptimizer
 	/**
 	 * 檢查給定的字是否可作為單字名使用。
 	 *
-	 * @param {string} w1 - 待檢查的字 / Character to check
+	 * @param {string} w1 - 待檢查的字
 	 * @returns {boolean} 是否為單字名
 	 */
 	isSingleName(w1: string)
@@ -202,7 +202,7 @@ export class ChsNameOptimizer extends SubSModuleOptimizer
 	 * 檢查給定的字是否為不可重複的單字名。
 	 * 這些字作為名字時不能以疊字形式出現。
 	 *
-	 * @param {string} w1 - 待檢查的字 / Character to check
+	 * @param {string} w1 - 待檢查的字
 	 * @returns {boolean} 是否為不可重複的單字名
 	 */
 	isSingleNameNoRepeat(w1: string)

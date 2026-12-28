@@ -54,8 +54,8 @@ export class EmailOptimizer extends SubSModuleOptimizer
 	 * Scans word array to identify and merge email address fragments.
 	 * Email address format: local-part@domain
 	 *
-	 * @param {IWord[]} words - 單詞陣列 / Word array
-	 * @returns {IWord[]} 優化後的單詞陣列 / Optimized word array
+	 * @param {IWord[]} words - 單詞陣列
+	 * @returns {IWord[]} 優化後的單詞陣列
 	 */
 	override doOptimize(words: IWord[]): IWord[]
 	{
@@ -160,8 +160,8 @@ export class EmailOptimizer extends SubSModuleOptimizer
 	 * 將單詞陣列連接成完整的郵箱地址字串。
 	 * Concatenates word array into a complete email address string.
 	 *
-	 * @param {IWord[]} words - 單詞陣列 / Word array
-	 * @returns {string} 郵箱地址 / Email address
+	 * @param {IWord[]} words - 單詞陣列
+	 * @returns {string} 郵箱地址
 	 */
 	toEmailAddress(words: IWord[]): string
 	{

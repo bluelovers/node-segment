@@ -83,9 +83,9 @@ export class JpSimpleTokenizer extends SubSModuleTokenizer
 	 * 對於尚未設定詞性的單詞，使用日文分割方法進行處理。
 	 * For words without set part-of-speech, processes them using Japanese splitting method.
 	 *
-	 * @param {IWord[]} words - 待分詞的單詞陣列 / Array of words to segment
-	 * @param {...any[]} argv - 額外參數 / Additional arguments
-	 * @returns {IWord[]} 分詞後的單詞陣列 / Array of segmented words
+	 * @param {IWord[]} words - 待分詞的單詞陣列
+	 * @param {...any[]} argv - 額外參數
+	 * @returns {IWord[]} 分詞後的單詞陣列
 	 */
 	split(words: IWord[], ...argv): IWord[]
 	{
@@ -100,10 +100,10 @@ export class JpSimpleTokenizer extends SubSModuleTokenizer
 	 * Creates a token object with Japanese type marking.
 	 *
 	 * @protected
-	 * @template T - 詞元除錯類型 / Token debug type
-	 * @param {T} data - 詞元資料 / Token data
-	 * @param {EnumJpSimpleTokenizerType} type - 日文類型 / Japanese type
-	 * @returns {IWord} 建立的詞元物件 / Created token object
+	 * @template T - 詞元除錯類型
+	 * @param {T} data - 詞元資料
+	 * @param {EnumJpSimpleTokenizerType} type - 日文類型
+	 * @returns {IWord} 建立的詞元物件
 	 */
 	protected createJpSimpleToken<T extends IWordDebug>(data: T, type: EnumJpSimpleTokenizerType)
 	{
@@ -125,8 +125,8 @@ export class JpSimpleTokenizer extends SubSModuleTokenizer
 	 * If text contains mixed Kana, splits by Kana type.
 	 *
 	 * @protected
-	 * @param {string} text - 要分割的日文文本 / Japanese text to split
-	 * @returns {IWord[] | null} 分割後的詞元陣列，若無法識別則返回 null / Array of segmented tokens, or null if unrecognizable
+	 * @param {string} text - 要分割的日文文本
+	 * @returns {IWord[] | null} 分割後的詞元陣列，若無法識別則返回 null
 	 */
 	protected _splitText(text: string): IWord[]
 	{

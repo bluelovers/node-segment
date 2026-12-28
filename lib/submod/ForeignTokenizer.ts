@@ -108,8 +108,8 @@ export class ForeignTokenizer extends SubSModuleTokenizer
 		 * 將正則表達式陣列轉換為字串並以 | 連接
 		 * Convert regex array to string and join with |
 		 *
-		 * @param arr - 正則表達式或字串陣列 / Array of regex or strings
-		 * @returns 合併後的字串 / Merged string
+		 * @param arr - 正則表達式或字串陣列
+		 * @returns 合併後的字串
 		 */
 		function _join(arr: Array<string | RegExp>)
 		{
@@ -139,8 +139,8 @@ export class ForeignTokenizer extends SubSModuleTokenizer
 	 * For unrecognized words, processes them using foreign text segmentation method.
 	 * Currently defaults to splitForeign2 method for more accurate foreign text recognition.
 	 *
-	 * @param {IWord[]} words - 待分詞的單詞陣列 / Array of words to segment
-	 * @returns {IWord[]} 分詞後的單詞陣列 / Array of segmented words
+	 * @param {IWord[]} words - 待分詞的單詞陣列
+	 * @returns {IWord[]} 分詞後的單詞陣列
 	 */
 	split(words: IWord[]): IWord[]
 	{
@@ -178,9 +178,9 @@ export class ForeignTokenizer extends SubSModuleTokenizer
 	 * then performs part-of-speech tagging on each segment.
 	 * Avoids incorrect splitting of foreign text with diacritics, e.g., latīna, Русский.
 	 *
-	 * @param {string} text - 要分詞的文本 / Text to segment
+	 * @param {string} text - 要分詞的文本
 	 * @param {number} [cur] - 開始位置（未使用）/ Starting position (unused)
-	 * @returns {IWord[] | undefined} 分詞後的單詞陣列，若無結果則返回 undefined / Array of segmented words, or undefined if no results
+	 * @returns {IWord[] | undefined} 分詞後的單詞陣列，若無結果則返回 undefined
 	 */
 	splitForeign2(text: string, cur?: number): IWord[]
 	{
@@ -332,9 +332,9 @@ export class ForeignTokenizer extends SubSModuleTokenizer
 	 * character by character, combining consecutive characters of the same type into words.
 	 * Supports full-width to half-width character conversion.
 	 *
-	 * @param {string} text - 要分詞的文本 / Text to segment
-	 * @param {number} [cur] - 開始位置，預設為 0 / Starting position, defaults to 0
-	 * @returns {IWord[]} 分詞後的單詞陣列 / Array of segmented words
+	 * @param {string} text - 要分詞的文本
+	 * @param {number} [cur] - 開始位置，預設為 0
+	 * @returns {IWord[]} 分詞後的單詞陣列
 	 */
 	splitForeign(text: string, cur?: number): IWord[]
 	{
@@ -456,10 +456,10 @@ export class ForeignTokenizer extends SubSModuleTokenizer
 	 * Creates a token object for foreign words and attempts to find corresponding info in dictionary.
 	 * If the word exists in dictionary, merges its part-of-speech tagging.
 	 *
-	 * @param {IWord} word - 基礎詞元物件 / Base token object
-	 * @param {number} [lasttype] - 前一個字元類型 / Previous character type
-	 * @param {IWordDebugInfo} [attr] - 除錯屬性 / Debug attributes
-	 * @returns {IWord} 建立的詞元物件 / Created token object
+	 * @param {IWord} word - 基礎詞元物件
+	 * @param {number} [lasttype] - 前一個字元類型
+	 * @param {IWordDebugInfo} [attr] - 除錯屬性
+	 * @returns {IWord} 建立的詞元物件
 	 */
 	createForeignToken(word: IWord, lasttype?: number, attr?: IWordDebugInfo)
 	{

@@ -82,11 +82,11 @@ export class Segment extends SegmentCore
 	 * 根據類型取得對應的字典表格實例，若不存在則自動建立。
 	 * Gets the dictionary table instance corresponding to the type, creates one if not exists.
 	 *
-	 * @template R - 字典表格類型 / Dictionary table type
-	 * @param {string} type - 字典類型 / Dictionary type
-	 * @param {boolean} [autocreate] - 是否自動建立 / Whether to auto-create
-	 * @param {Function} [libTableDict] - 字典表格建構函式 / Dictionary table constructor
-	 * @returns {R} 字典表格實例 / Dictionary table instance
+	 * @template R - 字典表格類型
+	 * @param {string} type - 字典類型
+	 * @param {boolean} [autocreate] - 是否自動建立
+	 * @param {Function} [libTableDict] - 字典表格建構函式
+	 * @returns {R} 字典表格實例
 	 */
 	override getDictDatabase<R extends TableDictSynonym>(type: ITSTypeAndStringLiteral<EnumDictDatabase.SYNONYM>,
 		autocreate?: boolean,
@@ -158,9 +158,9 @@ export class Segment extends SegmentCore
 	 * Loads tokenizer or optimizer modules into the segmenter.
 	 * Supports module instances, module name strings, or module arrays.
 	 *
-	 * @param {ISubOptimizer | ISubTokenizer | string | Array} mod - 模組實例、名稱或陣列 / Module instance, name, or array
-	 * @param {...any} argv - 其他參數 / Additional arguments
-	 * @returns {this} 返回實例以支援鏈式呼叫 / Returns instance for method chaining
+	 * @param {ISubOptimizer | ISubTokenizer | string | Array} mod - 模組實例、名稱或陣列
+	 * @param {...any} argv - 其他參數
+	 * @returns {this} 返回實例以支援鏈式呼叫
 	 */
 	override use(mod: ISubOptimizer, ...argv)
 	override use(mod: ISubTokenizer, ...argv)
@@ -187,11 +187,11 @@ export class Segment extends SegmentCore
 	 * Supports glob pattern matching.
 	 *
 	 * @protected
-	 * @param {string} name - 字典檔案名稱或 glob 模式 / Dictionary file name or glob pattern
-	 * @param {string[]} [pathPlus] - 額外的搜尋路徑 / Additional search paths
-	 * @param {string[]} [extPlus] - 額外的副檔名 / Additional file extensions
-	 * @returns {string | string[]} 找到的檔案路徑 / Found file path(s)
-	 * @throws {Error} 當找不到檔案時拋出錯誤 / Throws error when file not found
+	 * @param {string} name - 字典檔案名稱或 glob 模式
+	 * @param {string[]} [pathPlus] - 額外的搜尋路徑
+	 * @param {string[]} [extPlus] - 額外的副檔名
+	 * @returns {string | string[]} 找到的檔案路徑
+	 * @throws {Error} 當找不到檔案時拋出錯誤
 	 */
 	_resolveDictFilename(name: string, pathPlus: string[] = [], extPlus: string[] = []): string | string[]
 	{
@@ -253,11 +253,11 @@ export class Segment extends SegmentCore
 	 * Loads main dictionary file into the segmenter.
 	 * Dictionary format is one entry per line: word part_of_speech frequency.
 	 *
-	 * @param {string} name - 字典檔案名稱 / Dictionary file name
-	 * @param {string} [type] - 字典類型，預設為 TABLE / Dictionary type, defaults to TABLE
-	 * @param {boolean} [convert_to_lower] - 是否轉換為小寫 / Whether to convert to lowercase
-	 * @param {boolean} [skipExists] - 若詞語已存在則跳過 / Skip if word already exists
-	 * @returns {this} 返回實例以支援鏈式呼叫 / Returns instance for method chaining
+	 * @param {string} name - 字典檔案名稱
+	 * @param {string} [type] - 字典類型，預設為 TABLE
+	 * @param {boolean} [convert_to_lower] - 是否轉換為小寫
+	 * @param {boolean} [skipExists] - 若詞語已存在則跳過
+	 * @returns {this} 返回實例以支援鏈式呼叫
 	 */
 	loadDict(name: string, type?: string | ITSTypeAndStringLiteral<EnumDictDatabase>, convert_to_lower?: boolean, skipExists?: boolean)
 	{
@@ -336,9 +336,9 @@ export class Segment extends SegmentCore
 	 * Loads synonym dictionary file into the segmenter.
 	 * Dictionary format is one synonym group per line, separated by commas.
 	 *
-	 * @param {string} name - 字典檔案名稱 / Dictionary file name
-	 * @param {boolean} [skipExists] - 若詞語已存在則跳過 / Skip if word already exists
-	 * @returns {this} 返回實例以支援鏈式呼叫 / Returns instance for method chaining
+	 * @param {string} name - 字典檔案名稱
+	 * @param {boolean} [skipExists] - 若詞語已存在則跳過
+	 * @returns {this} 返回實例以支援鏈式呼叫
 	 */
 	loadSynonymDict(name: string, skipExists?: boolean)
 	{
@@ -404,9 +404,9 @@ export class Segment extends SegmentCore
 	 * Common implementation for loading blacklist dictionary files.
 	 *
 	 * @protected
-	 * @param {string} name - 字典檔案名稱 / Dictionary file name
-	 * @param {EnumDictDatabase} type - 黑名單類型 / Blacklist type
-	 * @returns {this} 返回實例以支援鏈式呼叫 / Returns instance for method chaining
+	 * @param {string} name - 字典檔案名稱
+	 * @param {EnumDictDatabase} type - 黑名單類型
+	 * @returns {this} 返回實例以支援鏈式呼叫
 	 */
 	protected _loadBlacklistDict(name: string, type: EnumDictDatabase)
 	{
@@ -457,8 +457,8 @@ export class Segment extends SegmentCore
 	 * Loads blacklist dictionary, words in the blacklist will be removed from the main dictionary.
 	 * Used for filtering sensitive words or inappropriate language.
 	 *
-	 * @param {string} name - 字典檔案名稱 / Dictionary file name
-	 * @returns {this} 返回實例以支援鏈式呼叫 / Returns instance for method chaining
+	 * @param {string} name - 字典檔案名稱
+	 * @returns {this} 返回實例以支援鏈式呼叫
 	 */
 	loadBlacklistDict(name: string)
 	{
@@ -475,8 +475,8 @@ export class Segment extends SegmentCore
 	 * Loads optimizer blacklist dictionary, prevents some optimizers from combining words in this dictionary.
 	 * For example, prevents automatic person name combination.
 	 *
-	 * @param {string} name - 字典檔案名稱 / Dictionary file name
-	 * @returns {this} 返回實例以支援鏈式呼叫 / Returns instance for method chaining
+	 * @param {string} name - 字典檔案名稱
+	 * @returns {this} 返回實例以支援鏈式呼叫
 	 */
 	loadBlacklistOptimizerDict(name: string)
 	{
@@ -491,8 +491,8 @@ export class Segment extends SegmentCore
 	 *
 	 * Loads synonym conversion blacklist dictionary, words in this dictionary will be ignored during dynamic synonym conversion.
 	 *
-	 * @param {string} name - 字典檔案名稱 / Dictionary file name
-	 * @returns {this} 返回實例以支援鏈式呼叫 / Returns instance for method chaining
+	 * @param {string} name - 字典檔案名稱
+	 * @returns {this} 返回實例以支援鏈式呼叫
 	 */
 	loadBlacklistSynonymDict(name: string)
 	{
@@ -509,8 +509,8 @@ export class Segment extends SegmentCore
 	 * Loads stopword (separator) dictionary file into the segmenter.
 	 * Stopwords (separators) are characters or words used for string splitting and simple word segmentation.
 	 *
-	 * @param {string} name - 字典檔案名稱 / Dictionary file name
-	 * @returns {this} 返回實例以支援鏈式呼叫 / Returns instance for method chaining
+	 * @param {string} name - 字典檔案名稱
+	 * @returns {this} 返回實例以支援鏈式呼叫
 	 */
 	loadStopwordDict(name: string)
 	{
@@ -563,9 +563,9 @@ export class Segment extends SegmentCore
 	 * When using default settings, there is no need to manually call this function.
 	 * Automatically loads default segmentation modules and dictionaries.
 	 *
-	 * @param {IUseDefaultOptions} [options] - 預設設定選項 / Default setting options
-	 * @param {...any} argv - 其他參數 / Additional arguments
-	 * @returns {this} 返回實例以支援鏈式呼叫 / Returns instance for method chaining
+	 * @param {IUseDefaultOptions} [options] - 預設設定選項
+	 * @param {...any} argv - 其他參數
+	 * @returns {this} 返回實例以支援鏈式呼叫
 	 */
 	useDefault(options?: IUseDefaultOptions, ...argv)
 	useDefault(...argv)
@@ -611,9 +611,9 @@ export class Segment extends SegmentCore
 	 * Adds a word to the blacklist and removes it from the main dictionary.
 	 *
 	 * @override
-	 * @param {string} word - 要加入黑名單的詞語 / Word to add to blacklist
-	 * @param {boolean} [remove] - 是否為移除操作 / Whether this is a remove operation
-	 * @returns {this} 返回實例以支援鏈式呼叫 / Returns instance for method chaining
+	 * @param {string} word - 要加入黑名單的詞語
+	 * @param {boolean} [remove] - 是否為移除操作
+	 * @returns {this} 返回實例以支援鏈式呼叫
 	 */
 	override addBlacklist(word: string, remove?: boolean)
 	{
@@ -647,7 +647,7 @@ export class Segment extends SegmentCore
 	 * Removes words from the main dictionary based on the blacklist.
 	 *
 	 * @override
-	 * @returns {this} 返回實例以支援鏈式呼叫 / Returns instance for method chaining
+	 * @returns {this} 返回實例以支援鏈式呼叫
 	 */
 	override doBlacklist()
 	{
@@ -677,13 +677,13 @@ export class Segment extends SegmentCore
 	 * Performs segmentation on the input text.
 	 *
 	 * @override
-	 * @param {string | Buffer} text - 要分詞的文字 / Text to segment
-	 * @param {Object} options - 分詞選項 / Segmentation options
+	 * @param {string | Buffer} text - 要分詞的文字
+	 * @param {Object} options - 分詞選項
 	 *   - {Boolean} simple - 是否僅返回單詞內容 / Whether to only return word content
 	 *   - {Boolean} stripPunctuation - 去除標點符號 / Remove punctuation
 	 *   - {Boolean} convertSynonym - 轉換同義詞 / Convert synonyms
 	 *   - {Boolean} stripStopword - 去除分隔詞 / Remove stopwords (separators)
-	 * @returns {Array} 分詞結果陣列 / Segmentation result array
+	 * @returns {Array} 分詞結果陣列
 	 */
 	override doSegment(text: string | Buffer, options: ITSOverwrite<IOptionsDoSegment, {
 		simple: true,

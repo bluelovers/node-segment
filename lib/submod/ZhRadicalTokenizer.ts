@@ -44,7 +44,7 @@ export class ZhRadicalTokenizer extends SubSModuleTokenizer
 	 * Initialize Cache
 	 *
 	 * @override
-	 * @param {...any[]} argv - 參數 / Arguments
+	 * @param {...any[]} argv - 參數
 	 */
 	protected override _cache(...argv: any[]): void
 	{
@@ -58,8 +58,8 @@ export class ZhRadicalTokenizer extends SubSModuleTokenizer
 	 * 使用中文部首切分方法處理詞語。
 	 * Processes words using Chinese radical splitting method.
 	 *
-	 * @param {IWord[]} words - 單詞陣列 / Word array
-	 * @returns {IWord[]} 分詞後的單詞陣列 / Tokenized word array
+	 * @param {IWord[]} words - 單詞陣列
+	 * @returns {IWord[]} 分詞後的單詞陣列
 	 */
 	split(words: IWord[]): IWord[]
 	{
@@ -76,9 +76,9 @@ export class ZhRadicalTokenizer extends SubSModuleTokenizer
 	 * Identifies and splits Chinese radical characters in text.
 	 * Target characters: U+4136 (㐶), U+4137 (㐷)
 	 *
-	 * @param {string} text - 要切分的文本 / Text to split
-	 * @param {number} [cur] - 開始位置 / Start position
-	 * @returns {IWord[] | null} 切分後的詞語陣列，若無匹配則返回 null / Split word array, or null if no match
+	 * @param {string} text - 要切分的文本
+	 * @param {number} [cur] - 開始位置
+	 * @returns {IWord[] | null} 切分後的詞語陣列，若無匹配則返回 null
 	 */
 	splitZhRadical(text: string, cur?: number): IWord[]
 	{

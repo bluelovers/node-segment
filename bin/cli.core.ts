@@ -320,8 +320,8 @@ export interface IDiffPosition
  * 執行分詞測試
  * Execute segmentation test
  *
- * @param options - CLI 選項 / CLI options
- * @returns 測試結果 / Test result
+ * @param options - CLI 選項
+ * @returns 測試結果
  */
 export async function demoSegmentTestCore(options: ICliOptions): Promise<ITestResult>
 {
@@ -919,8 +919,8 @@ function buildMessage(matchResults: IMatchResults, changed: boolean): string
  *
  * Removes leading/trailing whitespace and normalizes line endings.
  *
- * @param text - 要正規化的文字 / Text to normalize
- * @returns 正規化後的文字 / Normalized text
+ * @param text - 要正規化的文字
+ * @returns 正規化後的文字
  */
 export function normalizeText(text: string): string
 {
@@ -936,9 +936,9 @@ export function normalizeText(text: string): string
  * 找出兩個字串之間的差異位置
  * Find diff positions between two strings
  *
- * @param expected - 預期字串 / Expected string
- * @param actual - 實際字串 / Actual string
- * @returns 差異位置陣列 / Array of diff positions
+ * @param expected - 預期字串
+ * @param actual - 實際字串
+ * @returns 差異位置陣列
  */
 export function findDiffPositions(expected: string, actual: string): IDiffPosition[]
 {
@@ -989,10 +989,10 @@ export function findDiffPositions(expected: string, actual: string): IDiffPositi
  * This function provides a simplified interface for AI agents to test
  * segmentation and get structured results.
  *
- * @param text - 要分詞的文字 / Text to segment
+ * @param text - 要分詞的文字
  * @param expectedFull - 預期結果（選填）/ Expected result (optional)
- * @param options - 其他選項 / Additional options
- * @returns 測試結果 / Test result
+ * @param options - 其他選項
+ * @returns 測試結果
  */
 export async function testSegmentation(
 	text: string,

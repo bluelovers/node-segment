@@ -24,8 +24,8 @@ export class AdjectiveOptimizer extends SubSModuleOptimizer
 	 * - 「純」+ 髮色詞 → 「純」標記為形容詞
 	 *
 	 * @override
-	 * @param {IWordDebug[]} words - 詞語陣列 / Word array
-	 * @returns {IWordDebug[]} 優化後的詞語陣列 / Optimized word array
+	 * @param {IWordDebug[]} words - 詞語陣列
+	 * @returns {IWordDebug[]} 優化後的詞語陣列
 	 */
 	override doOptimize(words: IWordDebug[]): IWordDebug[]
 	{
@@ -98,8 +98,8 @@ export class AdjectiveOptimizer extends SubSModuleOptimizer
 	 * 檢查給定的詞性是否屬於名詞性詞語類別。
 	 * 包括：普通名詞、時間詞、外文字、其他專名、人名、地名、URL 等。
 	 *
-	 * @param {number | number[]} pos - 詞性標記 / POS tag
-	 * @returns {boolean} 是否為名詞性詞語 / Whether it's a nominal word
+	 * @param {number | number[]} pos - 詞性標記
+	 * @returns {boolean} 是否為名詞性詞語
 	 */
 	isNominal(pos: number | number[]): boolean
 	{

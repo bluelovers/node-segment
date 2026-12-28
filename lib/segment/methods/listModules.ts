@@ -18,9 +18,9 @@ import { Segment } from '../../Segment';
  * 根據 disableModules 選項將已載入的模組分類為啟用與停用兩組。
  * Categorizes loaded modules into enabled and disabled groups based on the disableModules option.
  *
- * @param {Segment["modules"]} modules - 模組集合 / Module collection
- * @param {IOptionsDoSegment} options - 分詞選項 / Segmentation options
- * @returns {Object} 包含 enable 和 disable 屬性的物件 / Object with enable and disable properties
+ * @param {Segment["modules"]} modules - 模組集合
+ * @param {IOptionsDoSegment} options - 分詞選項
+ * @returns {Object} 包含 enable 和 disable 屬性的物件
  *
  * @example
  * ```typescript

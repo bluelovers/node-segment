@@ -18,9 +18,9 @@ import { IWord } from '@novel-segment/types';
  * Splits segmentation results by the specified word or part of speech.
  * If a string is passed, splits by word content; if a number is passed, splits by part of speech tag.
  *
- * @param {IWord[]} words - 單詞陣列 / Word array
- * @param {string | number} s - 用於分割的單詞或詞性 / Word or part of speech to split by
- * @param {...any} argv - 其他參數 / Additional arguments
+ * @param {IWord[]} words - 單詞陣列
+ * @param {string | number} s - 用於分割的單詞或詞性
+ * @param {...any} argv - 其他參數
  * @returns {IWord[]} 分割後的單詞陣列（二維陣列）/ Split word array (two-dimensional array)
  *
  * @example

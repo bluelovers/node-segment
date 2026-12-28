@@ -28,8 +28,8 @@ export class SingleTokenizer extends SubSModuleTokenizer
 	 * Iterates through word array and splits unrecognized words (POS is empty or 0) into single characters.
 	 * Recognized words remain unchanged.
 	 *
-	 * @param {IWord[]} words - 單詞陣列 / Word array
-	 * @returns {IWord[]} 切分後的單詞陣列 / Split word array
+	 * @param {IWord[]} words - 單詞陣列
+	 * @returns {IWord[]} 切分後的單詞陣列
 	 */
 	split(words: IWord[]): IWord[]
 	{
@@ -64,9 +64,9 @@ export class SingleTokenizer extends SubSModuleTokenizer
 	 * Splits text into individual characters, each marked with unknown POS (UNK).
 	 * Uses uni-string library to handle Unicode character boundaries.
 	 *
-	 * @param {string} text - 要切分的文本 / Text to split
-	 * @param {number} [cur] - 開始位置 / Start position
-	 * @returns {IWord[]} 單字陣列 / Single character array
+	 * @param {string} text - 要切分的文本
+	 * @param {number} [cur] - 開始位置
+	 * @returns {IWord[]} 單字陣列
 	 */
 	splitSingle(text: string, cur?: number): IWord[]
 	{

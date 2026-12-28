@@ -137,8 +137,8 @@ export class DictTokenizer extends SubSModuleTokenizer
 	 * Iterates through the word array and performs dictionary matching for unrecognized words (part-of-speech p = 0).
 	 * Merges matching results with recognized words and returns them.
 	 *
-	 * @param {IWord[]} words - 單詞陣列 / Word array
-	 * @returns {IWord[]} 分詞後的單詞陣列 / Segmented word array
+	 * @param {IWord[]} words - 單詞陣列
+	 * @returns {IWord[]} 分詞後的單詞陣列
 	 */
 	split(words: IWord[]): IWord[]
 	{
@@ -229,10 +229,10 @@ export class DictTokenizer extends SubSModuleTokenizer
 	 * Returns an array of matched word information, including word content, position, and frequency.
 	 *
 	 * @protected
-	 * @param {string} text - 待匹配的文本 / Text to match
-	 * @param {number} cur - 開始位置 / Starting position
-	 * @param {IWord} preword - 上一個單詞 / Previous word
-	 * @returns {IWord[]} 匹配結果陣列，格式為 {w: '單詞', c: 開始位置} / Matched result array, format {w: 'word', c: start position}
+	 * @param {string} text - 待匹配的文本
+	 * @param {number} cur - 開始位置
+	 * @param {IWord} preword - 上一個單詞
+	 * @returns {IWord[]} 匹配結果陣列，格式為 {w: '單詞', c: 開始位置}
 	 */
 	protected matchWord(text: string, cur: number, preword: IWord)
 	{
@@ -285,10 +285,10 @@ export class DictTokenizer extends SubSModuleTokenizer
 	 * - d: Grammatical structure compliance (e.g., bonus for numeral followed by quantifier)
 	 *
 	 * @protected
-	 * @param {IWord[]} words - 單詞資訊陣列 / Word information array
-	 * @param {IWord} preword - 上一個單詞 / Previous word
-	 * @param {string} text - 本節要分詞的文本 / Text to segment in this section
-	 * @returns {IWord[]} 最佳匹配結果 / Best matched result
+	 * @param {IWord[]} words - 單詞資訊陣列
+	 * @param {IWord} preword - 上一個單詞
+	 * @param {string} text - 本節要分詞的文本
+	 * @returns {IWord[]} 最佳匹配結果
 	 */
 	protected filterWord(words: IWord[], preword: IWord, text: string)
 	{
@@ -696,8 +696,8 @@ export class DictTokenizer extends SubSModuleTokenizer
 	 * Calculates comprehensive scores for each segmentation combination based on evaluation indicators and ranks them.
 	 * Selects the highest-scoring segmentation combination as the best result.
 	 *
-	 * @param {Array<IAssessRow>} assess - 評估資料陣列 / Assessment data array
-	 * @returns {number} 最佳分詞組合的索引 / Index of the best segmentation combination
+	 * @param {Array<IAssessRow>} assess - 評估資料陣列
+	 * @returns {number} 最佳分詞組合的索引
 	 */
 	getTops(assess: Array<IAssessRow>)
 	{
@@ -825,9 +825,9 @@ export class DictTokenizer extends SubSModuleTokenizer
 	 * Groups matched words by their starting position.
 	 * For positions without matched words, fills with single-character tokens to ensure all positions have corresponding words.
 	 *
-	 * @param {IWord[]} words - 單詞陣列 / Word array
-	 * @param {string} text - 原始文本 / Original text
-	 * @returns {{[index: number]: IWord[]}} 按位置分組的單詞表 / Word table grouped by position
+	 * @param {IWord[]} words - 單詞陣列
+	 * @param {string} text - 原始文本
+	 * @returns {{[index: number]: IWord[]}} 按位置分組的單詞表
 	 */
 	getPosInfo(words: IWord[], text: string): {
 		[index: number]: IWord[];
@@ -867,12 +867,12 @@ export class DictTokenizer extends SubSModuleTokenizer
 	 * Uses MAX_CHUNK_COUNT to limit recursion depth and prevent performance issues.
 	 * Special handling for repeated characters (e.g., "啊啊啊...") to avoid combinatorial explosion.
 	 *
-	 * @param {{[index: number]: IWord[]}} wordpos - 按位置分組的單詞表 / Word table grouped by position
-	 * @param {number} pos - 當前位置 / Current position
-	 * @param {string} text - 本節要分詞的文本 / Text to segment in this section
-	 * @param {number} total_count - 累計處理次數 / Cumulative processing count
-	 * @param {number} MAX_CHUNK_COUNT - 最大區塊數量限制 / Maximum chunk count limit
-	 * @returns {IWord[][]} 所有可能的分詞組合 / All possible segmentation combinations
+	 * @param {{[index: number]: IWord[]}} wordpos - 按位置分組的單詞表
+	 * @param {number} pos - 當前位置
+	 * @param {string} text - 本節要分詞的文本
+	 * @param {number} total_count - 累計處理次數
+	 * @param {number} MAX_CHUNK_COUNT - 最大區塊數量限制
+	 * @returns {IWord[][]} 所有可能的分詞組合
 	 */
 	getChunks(wordpos: {
 		[index: number]: IWord[];

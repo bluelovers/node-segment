@@ -79,8 +79,8 @@ export class WildcardTokenizer extends SubSModuleTokenizer
 	 * 使用通配符匹配方法處理未識別的詞語。
 	 * Processes unrecognized words using wildcard matching method.
 	 *
-	 * @param {IWord[]} words - 單詞陣列 / Word array
-	 * @returns {IWord[]} 分詞後的單詞陣列 / Tokenized word array
+	 * @param {IWord[]} words - 單詞陣列
+	 * @returns {IWord[]} 分詞後的單詞陣列
 	 */
 	split(words: IWord[]): IWord[]
 	{
@@ -95,10 +95,10 @@ export class WildcardTokenizer extends SubSModuleTokenizer
 	 * 為匹配到的通配符詞彙建立詞語物件。
 	 * Creates word object for matched wildcard vocabulary.
 	 *
-	 * @param {IWord} word - 詞語資訊 / Word information
-	 * @param {number} [lasttype] - 上一個詞的類型 / Previous word type
-	 * @param {IWordDebugInfo} [attr] - 除錯資訊 / Debug information
-	 * @returns {IWord} 詞語標記物件 / Word token object
+	 * @param {IWord} word - 詞語資訊
+	 * @param {number} [lasttype] - 上一個詞的類型
+	 * @param {IWordDebugInfo} [attr] - 除錯資訊
+	 * @returns {IWord} 詞語標記物件
 	 */
 	createWildcardToken(word: IWord, lasttype?: number, attr?: IWordDebugInfo): IWord
 	{
@@ -117,9 +117,9 @@ export class WildcardTokenizer extends SubSModuleTokenizer
 	 * Splits text into wildcard vocabulary and other parts.
 	 * Matched wildcard vocabulary will be tagged with POS, other parts remain unrecognized.
 	 *
-	 * @param {string} text - 要切分的文本 / Text to split
-	 * @param {number} [cur] - 開始位置 / Start position
-	 * @returns {IWord[] | undefined} 切分後的詞語陣列，若無匹配則返回 undefined / Split word array, or undefined if no match
+	 * @param {string} text - 要切分的文本
+	 * @param {number} [cur] - 開始位置
+	 * @returns {IWord[] | undefined} 切分後的詞語陣列，若無匹配則返回 undefined
 	 */
 	splitWildcard(text: string, cur?: number): IWord[]
 	{
@@ -184,9 +184,9 @@ export class WildcardTokenizer extends SubSModuleTokenizer
 	 * Scans text for wildcard vocabulary and returns all matched words with their position info.
 	 * Uses secondary dictionary for optimized matching efficiency, grouped by length.
 	 *
-	 * @param {string} text - 文本 / Text
-	 * @param {number} [cur] - 開始位置 / Start position
-	 * @returns {IWord[]} 返回格式 {w: '單詞', c: 開始位置} / Format: {w: 'word', c: start position}
+	 * @param {string} text - 文本
+	 * @param {number} [cur] - 開始位置
+	 * @returns {IWord[]} 返回格式 {w: '單詞', c: 開始位置}
 	 */
 	matchWord(text: string, cur?: number): IWord[]
 	{

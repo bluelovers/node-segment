@@ -25,11 +25,11 @@ import * as BuildInSubMod from '../../submod';
  * - Module name string (looked up from built-in modules)
  * - Module array (batch loading)
  *
- * @template T - 分詞器類型 / Segmenter type
- * @param {T} me - 分詞器實例 / Segmenter instance
- * @param {ISubOptimizer | ISubTokenizer | string | any[]} mod - 模組實例、名稱或陣列 / Module instance, name, or array
- * @param {...any} argv - 其他參數 / Additional arguments
- * @returns {T} 分詞器實例 / Segmenter instance
+ * @template T - 分詞器類型
+ * @param {T} me - 分詞器實例
+ * @param {ISubOptimizer | ISubTokenizer | string | any[]} mod - 模組實例、名稱或陣列
+ * @param {...any} argv - 其他參數
+ * @returns {T} 分詞器實例
  *
  * @example
  * ```typescript

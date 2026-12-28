@@ -70,10 +70,10 @@ export interface IConvertSynonymWithShowcount
  * 將分詞結果中的詞語轉換為其標準同義詞，並返回轉換計數。
  * Converts words in segmentation results to their standard synonyms and returns conversion count.
  *
- * @param {IWordDebug[]} ret - 分詞結果陣列 / Segmentation result array
- * @param {Object} options - 轉換選項 / Conversion options
- * @param {true} options.showcount - 必須為 true 以啟用計數 / Must be true to enable counting
- * @returns {Object} 包含計數與列表的物件 / Object containing count and list
+ * @param {IWordDebug[]} ret - 分詞結果陣列
+ * @param {Object} options - 轉換選項
+ * @param {true} options.showcount - 必須為 true 以啟用計數
+ * @returns {Object} 包含計數與列表的物件
  */
 export function convertSynonym(ret: IWordDebug[], options: ITSOverwrite<IOptions, {
 	showcount: true,
@@ -89,9 +89,9 @@ export function convertSynonym(ret: IWordDebug[], options: ITSOverwrite<IOptions
  * 將分詞結果中的詞語轉換為其標準同義詞。
  * Converts words in segmentation results to their standard synonyms.
  *
- * @param {IWordDebug[]} ret - 分詞結果陣列 / Segmentation result array
- * @param {IOptions} [options] - 轉換選項 / Conversion options
- * @returns {IWordDebug[]} 轉換後的分詞結果 / Converted segmentation results
+ * @param {IWordDebug[]} ret - 分詞結果陣列
+ * @param {IOptions} [options] - 轉換選項
+ * @returns {IWordDebug[]} 轉換後的分詞結果
  */
 export function convertSynonym(ret: IWordDebug[], options?: IOptions): IWordDebug[]
 
@@ -110,8 +110,8 @@ export function convertSynonym(ret: IWordDebug[], options: IOptions)
 	 * 執行單輪同義詞轉換，返回轉換計數與結果列表。
 	 * Performs a single round of synonym conversion, returns conversion count and result list.
 	 *
-	 * @param {IWordDebug[]} list - 待轉換的詞語列表 / Word list to convert
-	 * @returns {IConvertSynonymWithShowcount} 轉換結果 / Conversion result
+	 * @param {IWordDebug[]} list - 待轉換的詞語列表
+	 * @returns {IConvertSynonymWithShowcount} 轉換結果
 	 */
 	function _convertSynonym(list: IWordDebug[])
 	{

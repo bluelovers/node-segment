@@ -80,9 +80,9 @@ export class ForeignOptimizer extends SubSModuleOptimizer
 	 * - If exists, merge and update POS
 	 *
 	 * @override
-	 * @template T - 詞語類型 / Word type
-	 * @param {T[]} words - 詞語陣列 / Word array
-	 * @returns {T[]} 優化後的詞語陣列 / Optimized word array
+	 * @template T - 詞語類型
+	 * @param {T[]} words - 詞語陣列
+	 * @returns {T[]} 優化後的詞語陣列
 	 */
 	override doOptimize<T extends IWordDebug>(words: T[]): T[]
 	{

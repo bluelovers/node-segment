@@ -185,9 +185,9 @@ export namespace _CHS_NAMES
 	 * Converts the input string array into an IDICT<number> format dictionary,
 	 * where the key is the string and the value is the string length.
 	 *
-	 * @param {string[]} a - 輸入的字串陣列 / Input string array
-	 * @param {number} n - 字串長度值 / String length value
-	 * @returns {IDICT<number>} 轉換後的字典 / Converted dictionary
+	 * @param {string[]} a - 輸入的字串陣列
+	 * @param {number} n - 字串長度值
+	 * @returns {IDICT<number>} 轉換後的字典
 	 */
 	export function p(a: string[], n: number): IDICT<number>
 	{

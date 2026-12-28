@@ -26,7 +26,7 @@ export let segment: Segment;
  * 初始化日期時間優化模組，設定分詞器實例引用。
  * 此函數由分詞系統在載入模組時自動調用。
  *
- * @param {Segment} _segment - 分詞器實例 / Segmenter instance
+ * @param {Segment} _segment - 分詞器實例
  */
 export function init(_segment)
 {
@@ -37,9 +37,9 @@ export function init(_segment)
  * 掃描詞語陣列，將相鄰的「數字 + 日期單位」組合合併為單一日期時間詞。
  * 採用貪婪匹配 (Greedy Matching) 策略，盡可能合併連續的日期時間描述。
  *
- * @param {IWord[]} words - 詞語陣列 / Word array
- * @param {boolean} [is_not_first] - 是否由管理器調用 / Whether called by manager
- * @returns {IWord[]} 優化後的詞語陣列 / Optimized word array
+ * @param {IWord[]} words - 詞語陣列
+ * @param {boolean} [is_not_first] - 是否由管理器調用
+ * @returns {IWord[]} 優化後的詞語陣列
  */
 export function doOptimize(words: IWord[], is_not_first?: boolean)
 {

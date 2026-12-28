@@ -35,7 +35,7 @@ export let segment: Segment;
  * 設定分詞器實例引用。
  * Sets up the segment instance reference.
  *
- * @param {Segment} _segment - 分詞接口 / Segment interface
+ * @param {Segment} _segment - 分詞接口
  */
 export function init(_segment: Segment): void
 {
@@ -52,8 +52,8 @@ export function init(_segment: Segment): void
  * Iterates through word array and identifies/tags URLs.
  * Only processes unrecognized words (POS is 0 or negative).
  *
- * @param {IWord[]} words - 單詞陣列 / Word array
- * @returns {IWord[]} 分詞後的單詞陣列 / Tokenized word array
+ * @param {IWord[]} words - 單詞陣列
+ * @returns {IWord[]} 分詞後的單詞陣列
  */
 export function split(words: IWord[]): IWord[]
 {
@@ -259,9 +259,9 @@ interface IUrlMatch {
  * Scans text for URLs and returns all matched URLs with their position info.
  * Matching rule: starts with protocol prefix (like http://), ends at non-URL character.
  *
- * @param {string} text - 文本 / Text
- * @param {number} [cur] - 開始位置 / Start position
- * @returns {IUrlMatch[]} 返回格式 {w: '網址', c: 開始位置} / Format: {w: 'URL', c: start position}
+ * @param {string} text - 文本
+ * @param {number} [cur] - 開始位置
+ * @returns {IUrlMatch[]} 返回格式 {w: '網址', c: 開始位置}
  */
 export function matchURL(text: string, cur?: number): IUrlMatch[]
 {

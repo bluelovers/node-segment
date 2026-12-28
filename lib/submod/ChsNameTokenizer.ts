@@ -53,8 +53,8 @@ export class ChsNameTokenizer extends SubSModuleTokenizer
 	 * 遍歷詞語陣列，對未識別的詞（詞性為空）進行人名匹配。
 	 * 若匹配成功，將詞拆分為人名與非人名部分。
 	 *
-	 * @param {IWord[]} words - 詞語陣列 / Word array
-	 * @returns {IWord[]} 分詞後的詞語陣列 / Tokenized word array
+	 * @param {IWord[]} words - 詞語陣列
+	 * @returns {IWord[]} 分詞後的詞語陣列
 	 */
 	split(words: IWord[]): IWord[]
 	{
@@ -128,9 +128,9 @@ export class ChsNameTokenizer extends SubSModuleTokenizer
 	 * - 單姓 + 單字名（如：王剛、李明）
 	 * - 單姓 + 疊字名（如：李明明、王麗麗）
 	 *
-	 * @param {string} text - 待匹配的文本 / Text to match
-	 * @param {number} [cur=0] - 開始位置 / Start position
-	 * @returns {IWord[]} 人名資訊陣列，格式為 {w: '人名', c: 開始位置} / Name info array, format: {w: 'name', c: start position}
+	 * @param {string} text - 待匹配的文本
+	 * @param {number} [cur=0] - 開始位置
+	 * @returns {IWord[]} 人名資訊陣列，格式為 {w: '人名', c: 開始位置}
 	 */
 	matchName(text: string, cur: number = 0): IWord[]
 	{

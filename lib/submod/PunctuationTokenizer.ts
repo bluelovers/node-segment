@@ -70,8 +70,8 @@ export class PunctuationTokenizer extends SubSModuleTokenizer
 	 * punctuation marks. Marks punctuation as D_W part-of-speech while
 	 * preserving regular text parts.
 	 *
-	 * @param {IWord[]} words - 待分詞的單詞陣列 / Array of words to segment
-	 * @returns {IWord[]} 分詞後的單詞陣列 / Array of segmented words
+	 * @param {IWord[]} words - 待分詞的單詞陣列
+	 * @returns {IWord[]} 分詞後的單詞陣列
 	 */
 	split(words: IWord[]): IWord[]
 	{
@@ -150,9 +150,9 @@ export class PunctuationTokenizer extends SubSModuleTokenizer
 	 * marks with their positions. Uses length-first strategy, attempting to
 	 * match longer punctuation marks first, then shorter ones.
 	 *
-	 * @param {string} text - 要掃描的文本 / Text to scan
-	 * @param {number} [cur] - 開始掃描的位置，預設為 0 / Starting scan position, defaults to 0
-	 * @returns {IWord[]} 標點符號陣列，格式為 {w: '標點符號', c: 開始位置} / Array of punctuation marks in format {w: 'punctuation', c: start position}
+	 * @param {string} text - 要掃描的文本
+	 * @param {number} [cur] - 開始掃描的位置，預設為 0
+	 * @returns {IWord[]} 標點符號陣列，格式為 {w: '標點符號', c: 開始位置}
 	 */
 	matchStopword(text: string, cur?: number): IWord[]
 	{

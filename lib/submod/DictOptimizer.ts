@@ -61,16 +61,16 @@ export class DictOptimizer extends SubSModuleOptimizer
 	 * - 第一詞有詞性且第二詞無詞性
 	 * - 副詞 + 動詞組合，且合併後詞存在於詞典中
 	 *
-	 * @param {IWord} w1 - 第一個詞 / First word
-	 * @param {IWord} w2 - 第二個詞 / Second word
-	 * @param {Object} options - 選項物件 / Options object
-	 * @param {typeof IPOSTAG} options.POSTAG - 詞性標籤定義 / POS tag definitions
-	 * @param {IDICT} options.TABLE - 詞典對照表 / Dictionary lookup table
-	 * @param {string} options.nw - 合併後的新詞 / New merged word
-	 * @param {number} options.i - 當前索引 / Current index
-	 * @param {IWord} options.nw_cache - 詞彙快取 / Word cache
-	 * @param {boolean} options.nw_cache_exists - 快取是否存在 / Cache exists flag
-	 * @returns {boolean} 是否可合併 / Whether the words can be merged
+	 * @param {IWord} w1 - 第一個詞
+	 * @param {IWord} w2 - 第二個詞
+	 * @param {Object} options - 選項物件
+	 * @param {typeof IPOSTAG} options.POSTAG - 詞性標籤定義
+	 * @param {IDICT} options.TABLE - 詞典對照表
+	 * @param {string} options.nw - 合併後的新詞
+	 * @param {number} options.i - 當前索引
+	 * @param {IWord} options.nw_cache - 詞彙快取
+	 * @param {boolean} options.nw_cache_exists - 快取是否存在
+	 * @returns {boolean} 是否可合併
 	 */
 	isMergeable(w1: IWord, w2: IWord, {
 		POSTAG,
@@ -136,10 +136,10 @@ export class DictOptimizer extends SubSModuleOptimizer
 	 * 若快取狀態已存在，則直接返回現有結果。
 	 *
 	 * @protected
-	 * @param {string} nw - 要查詢的新詞 / New word to query
-	 * @param {IWord} nw_cache - 現有的詞彙快取 / Existing word cache
-	 * @param {boolean} nw_cache_exists - 快取是否存在標記 / Cache exists flag
-	 * @returns {{ nw: string, nw_cache: IWord, nw_cache_exists: boolean }} 查詢結果物件 / Query result object
+	 * @param {string} nw - 要查詢的新詞
+	 * @param {IWord} nw_cache - 現有的詞彙快取
+	 * @param {boolean} nw_cache_exists - 快取是否存在標記
+	 * @returns {{ nw: string, nw_cache: IWord, nw_cache_exists: boolean }} 查詢結果物件
 	 */
 	_getWordCache(nw: string, nw_cache: IWord, nw_cache_exists: boolean)
 	{
@@ -174,9 +174,9 @@ export class DictOptimizer extends SubSModuleOptimizer
 	 * 由於合併後可能產生新的可合併組合，會遞迴執行兩次以確保完整處理。
 	 *
 	 * @override
-	 * @param {IWord[]} words - 待優化的詞彙陣列 / Word array to optimize
-	 * @param {boolean} is_not_first - 是否為遞迴呼叫 / Whether this is a recursive call
-	 * @returns {IWord[]} 優化後的詞彙陣列 / Optimized word array
+	 * @param {IWord[]} words - 待優化的詞彙陣列
+	 * @param {boolean} is_not_first - 是否為遞迴呼叫
+	 * @returns {IWord[]} 優化後的詞彙陣列
 	 */
 	override doOptimize(words: IWord[], is_not_first: boolean): IWord[]
 	{
@@ -579,10 +579,10 @@ export class DictOptimizer extends SubSModuleOptimizer
 	 * Otherwise, adds corresponding tags based on quantifier POS (time, noun, verb).
 	 *
 	 * @private
-	 * @param {number} p - 基礎詞性 / Base POS
-	 * @param {number} p2 - 量詞詞性 / Quantifier POS
-	 * @param {number} [p3] - 詞典中詞彙的詞性 / Dictionary word POS
-	 * @returns {number} 合併後的詞性 / Merged POS
+	 * @param {number} p - 基礎詞性
+	 * @param {number} p2 - 量詞詞性
+	 * @param {number} [p3] - 詞典中詞彙的詞性
+	 * @returns {number} 合併後的詞性
 	 */
 	_mergeWordHowManyProp(p: number, p2: number, p3?: number)
 	{

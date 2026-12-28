@@ -76,9 +76,9 @@ export type IOptions = {
  * Searches for files matching the specified pattern across multiple paths.
  * Supports automatic extension matching, returns the first found result.
  *
- * @param {string} file - 檔案名稱或 glob 模式 / File name or glob pattern
- * @param {IOptions | string[]} options - 搜尋選項或路徑陣列 / Search options or array of paths
- * @returns {string[]} 找到的檔案路徑陣列 / Array of found file paths
+ * @param {string} file - 檔案名稱或 glob 模式
+ * @param {IOptions | string[]} options - 搜尋選項或路徑陣列
+ * @returns {string[]} 找到的檔案路徑陣列
  */
 export function searchGlobSync(file: string, options: IOptions): string[]
 // @ts-ignore
@@ -126,10 +126,10 @@ export function searchGlobSync(file: string, options: IOptions): string[]
  * 執行實際的 glob 搜尋操作。
  * Performs the actual glob search operation.
  *
- * @param {string} file - 檔案模式 / File pattern
- * @param {IOptions} options - 搜尋選項 / Search options
- * @param {string} [cwd] - 工作目錄 / Working directory
- * @returns {string[]} 找到的檔案路徑陣列 / Array of found file paths
+ * @param {string} file - 檔案模式
+ * @param {IOptions} options - 搜尋選項
+ * @param {string} [cwd] - 工作目錄
+ * @returns {string[]} 找到的檔案路徑陣列
  */
 export function _searchGlobSync(file, options: IOptions, cwd?: string): string[]
 {
@@ -178,10 +178,10 @@ export function _searchGlobSync(file, options: IOptions, cwd?: string): string[]
  * Searches for the first matching file across multiple paths.
  * Supports automatic extension matching.
  *
- * @param {string} file - 檔案名稱 / File name
- * @param {IOptions | string[]} options - 搜尋選項或路徑陣列 / Search options or array of paths
- * @returns {string | null} 找到的檔案路徑，若未找到則返回 null / Found file path, or null if not found
- * @throws {TypeError} 當檔案名稱為空或非字串時拋出錯誤 / Throws error when file name is empty or not a string
+ * @param {string} file - 檔案名稱
+ * @param {IOptions | string[]} options - 搜尋選項或路徑陣列
+ * @returns {string | null} 找到的檔案路徑，若未找到則返回 null
+ * @throws {TypeError} 當檔案名稱為空或非字串時拋出錯誤
  */
 export function searchFirstSync(file: string, options: IOptions): string
 // @ts-ignore
@@ -244,11 +244,11 @@ export function searchFirstSync(file: string, options: IOptions = {}): string
  * 檢查指定路徑是否存在，可選擇僅檢查檔案或目錄。
  * Checks if the specified path exists, optionally filtering by file or directory.
  *
- * @param {string} path - 要檢查的路徑 / Path to check
- * @param {Object} options - 檢查選項 / Check options
- * @param {boolean} [options.onlyDir] - 僅檢查目錄 / Check directories only
- * @param {boolean} [options.onlyFile] - 僅檢查檔案 / Check files only
- * @returns {boolean} 路徑是否存在且符合條件 / Whether path exists and meets conditions
+ * @param {string} path - 要檢查的路徑
+ * @param {Object} options - 檢查選項
+ * @param {boolean} [options.onlyDir] - 僅檢查目錄
+ * @param {boolean} [options.onlyFile] - 僅檢查檔案
+ * @returns {boolean} 路徑是否存在且符合條件
  */
 export function existsSync(path: string, options: {
 	onlyDir?: boolean,
@@ -285,9 +285,9 @@ export function existsSync(path: string, options: {
  * 將各種格式的輸入轉換為標準的 IOptions 物件。
  * Converts various input formats to a standardized IOptions object.
  *
- * @template T - 擴充的選項類型 / Extended options type
- * @param {T & IOptions} options - 搜尋選項 / Search options
- * @returns {T & IOptions} 標準化的選項物件 / Normalized options object
+ * @template T - 擴充的選項類型
+ * @param {T & IOptions} options - 搜尋選項
+ * @returns {T & IOptions} 標準化的選項物件
  */
 export function getOptions<T extends IOptions>(options: T & IOptions): T & IOptions
 
@@ -295,8 +295,8 @@ export function getOptions<T extends IOptions>(options: T & IOptions): T & IOpti
  * 取得標準化的搜尋選項
  * Get Normalized Search Options
  *
- * @param {string[]} paths - 搜尋路徑陣列 / Array of search paths
- * @returns {IOptions} 標準化的選項物件 / Normalized options object
+ * @param {string[]} paths - 搜尋路徑陣列
+ * @returns {IOptions} 標準化的選項物件
  */
 export function getOptions(paths: string[]): IOptions
 

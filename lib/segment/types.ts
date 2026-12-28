@@ -51,7 +51,7 @@ export type ISPLIT_FILTER = RegExp | {
  * 以字串為鍵的通用字典結構。
  * Generic dictionary structure with string keys.
  *
- * @template T - 值的類型 / Type of values
+ * @template T - 值的類型
  */
 export interface IDICT<T = any>
 {
@@ -68,7 +68,7 @@ export interface IDICT<T = any>
  * First-level dictionary with numeric keys, where values are another dictionary structure.
  * Used to group entries by length.
  *
- * @template T - 內層字典值的類型 / Type of inner dictionary values
+ * @template T - 內層字典值的類型
  */
 export interface IDICT2<T = any>
 {

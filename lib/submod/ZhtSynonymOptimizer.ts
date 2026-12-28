@@ -100,7 +100,7 @@ export class ZhtSynonymOptimizer extends SubSModuleOptimizer
 	 * Words in the blacklist will not be automatically converted,
 	 * used to protect specific words from incorrect conversion.
 	 *
-	 * @param {string} w - 要檢查的詞彙 / The word to check
+	 * @param {string} w - 要檢查的詞彙
 	 * @returns {boolean | null} 若在黑名單中返回 true，否則返回 null
 	 *                           Returns true if in blacklist, null otherwise
 	 */
@@ -124,9 +124,9 @@ export class ZhtSynonymOptimizer extends SubSModuleOptimizer
 	 * if the found result itself has a synonym mapping, continues to look up recursively.
 	 *
 	 * @protected
-	 * @param {string} w - 原始詞彙 / Original word
-	 * @param {string} nw - 預設的新詞彙 / Default new word
-	 * @returns {string} 最終的同義詞結果 / Final synonym result
+	 * @param {string} w - 原始詞彙
+	 * @param {string} nw - 預設的新詞彙
+	 * @returns {string} 最終的同義詞結果
 	 */
 	protected _getSynonym(w: string, nw: string): string
 	{
@@ -165,9 +165,9 @@ export class ZhtSynonymOptimizer extends SubSModuleOptimizer
 	 * - 「么」→「麼」：句末語氣詞轉換
 	 *
 	 * @override
-	 * @template T - 詞彙類型，需繼承 IWordDebug / Word type, must extend IWordDebug
-	 * @param {T[]} words - 待優化的詞彙陣列 / Array of words to optimize
-	 * @returns {T[]} 優化後的詞彙陣列 / Optimized array of words
+	 * @template T - 詞彙類型，需繼承 IWordDebug
+	 * @param {T[]} words - 待優化的詞彙陣列
+	 * @returns {T[]} 優化後的詞彙陣列
 	 */
 	override doOptimize<T extends IWordDebug>(words: T[]): T[]
 	{

@@ -23,10 +23,10 @@ import { defaultOptionsDoSegment } from '../defaults';
  * 2. Segmenter's optionsDoSegment
  * 3. defaultOptionsDoSegment (lowest priority)
  *
- * @template T - 選項類型 / Options type
- * @param {T} options - 傳入的選項 / Passed options
- * @param {any} optionsDoSegment - 分詞器的預設選項 / Segmenter's default options
- * @returns {T} 合併後的選項 / Merged options
+ * @template T - 選項類型
+ * @param {T} options - 傳入的選項
+ * @param {any} optionsDoSegment - 分詞器的預設選項
+ * @returns {T} 合併後的選項
  */
 export function getOptionsDoSegment<T extends IOptionsDoSegment>(options: T, optionsDoSegment: any): T
 {

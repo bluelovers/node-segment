@@ -18,11 +18,11 @@ import { IWord } from '@novel-segment/types';
  * Searches for the position of a specified word or part of speech in segmentation results.
  * If a string is passed, searches for word content; if a number is passed, searches for part of speech tag.
  *
- * @param {IWord[]} words - 單詞陣列 / Word array
- * @param {string | number} s - 要查找的單詞或詞性 / Word or part of speech to find
- * @param {number} [cur] - 開始位置 / Starting position
- * @param {...any} argv - 其他參數 / Additional arguments
- * @returns {number} 找到的索引位置，找不到則返回 -1 / Found index position, returns -1 if not found
+ * @param {IWord[]} words - 單詞陣列
+ * @param {string | number} s - 要查找的單詞或詞性
+ * @param {number} [cur] - 開始位置
+ * @param {...any} argv - 其他參數
+ * @returns {number} 找到的索引位置，找不到則返回 -1
  *
  * @example
  * ```typescript
