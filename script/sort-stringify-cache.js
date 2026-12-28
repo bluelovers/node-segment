@@ -9,7 +9,7 @@ const uni_string_1 = tslib_1.__importDefault(require("uni-string"));
 const util_1 = require("@novel-segment/util");
 const transliteration_1 = require("transliteration");
 const jp_table_convert_1 = require("@lazy-cjk/jp-table-convert");
-const fast_glob_1 = require("@bluelovers/fast-glob");
+const fast_glob_1 = require("fast-glob");
 const array_hyper_unique_1 = require("array-hyper-unique");
 const loader_line_1 = require("@novel-segment/loader-line");
 const debug_color2_1 = require("debug-color2");
@@ -276,12 +276,12 @@ function getCid(w) {
 function SortList(ls) {
     // @ts-ignore
     return ls.sort(function (a, b) {
-        if (a.line_type == util_compare_1.EnumLineType.COMMENT_TAG
-            || b.line_type == util_compare_1.EnumLineType.COMMENT_TAG) {
+        if (a.line_type == 2 /* EnumLineType.COMMENT_TAG */
+            || b.line_type == 2 /* EnumLineType.COMMENT_TAG */) {
             return (a.index - b.index);
         }
-        else if (a.line_type == util_compare_1.EnumLineType.COMMENT
-            || b.line_type == util_compare_1.EnumLineType.COMMENT) {
+        else if (a.line_type == 1 /* EnumLineType.COMMENT */
+            || b.line_type == 1 /* EnumLineType.COMMENT */) {
             return (a.index - b.index);
         }
         let ret = (0, util_1.zhDictCompare)(a.cjk_id, b.cjk_id)
