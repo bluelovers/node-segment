@@ -15,6 +15,8 @@
 
 Fork From [leizongmin/segment](https://github.com/leizongmin/node-segment)
 
+另有本倉庫的 Rust fork 版本：https://github.com/flier268/ws-segment-rs
+
 ---
 
 1. 以網路翻譯小說為樣本增加字典
