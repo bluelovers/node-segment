@@ -54,17 +54,17 @@ const server = new Server(
 const TOOLS = [
 	{
 		name: 'segment_text',
-		description: '對文字進行分詞測試 / Perform segmentation test on text',
+		description: 'Perform segmentation test on text',
 		inputSchema: {
 			type: 'object' as const,
 			properties: {
 				text: {
 					type: 'string',
-					description: '待分詞的文字內容 / Text content to segment',
+					description: 'Text content to segment',
 				},
 				expectedFull: {
 					type: 'string',
-					description: '預期的完整分詞結果 / Expected full segmentation result',
+					description: 'Expected full segmentation result',
 				},
 				expectedContains: {
 					type: 'array',
@@ -74,7 +74,7 @@ const TOOLS = [
 							{ type: 'array', items: { type: 'string' } },
 						],
 					},
-					description: '預期應該包含的詞彙（有序匹配）/ Expected words to contain (ordered match)',
+					description: 'Expected words to contain (ordered match)',
 				},
 				expectedContainsNot: {
 					type: 'array',
@@ -84,7 +84,7 @@ const TOOLS = [
 							{ type: 'array', items: { type: 'string' } },
 						],
 					},
-					description: '預期不應該包含的詞彙 / Words that should NOT be contained',
+					description: 'Words that should NOT be contained',
 				},
 				expectedIndexOf: {
 					type: 'array',
@@ -94,7 +94,7 @@ const TOOLS = [
 							{ type: 'array', items: { type: 'string' } },
 						],
 					},
-					description: '預期轉換後應該包含的字詞（同義詞匹配）/ Expected words after synonym transformation',
+					description: 'Expected words after synonym transformation',
 				},
 				expectedIndexOfNot: {
 					type: 'array',
@@ -104,27 +104,27 @@ const TOOLS = [
 							{ type: 'array', items: { type: 'string' } },
 						],
 					},
-					description: '預期轉換後不應該包含的字詞 / Words that should NOT exist after transformation',
+					description: 'Words that should NOT exist after transformation',
 				},
 				dictEntries: {
 					type: 'array',
 					items: { type: 'array' },
-					description: '額外的字典項目 / Additional dictionary entries',
+					description: 'Additional dictionary entries',
 				},
 				synonymEntries: {
 					type: 'array',
 					items: { type: 'array' },
-					description: '額外的同義詞項目 / Additional synonym entries',
+					description: 'Additional synonym entries',
 				},
 				blacklistWords: {
 					type: 'array',
 					items: { type: 'string' },
-					description: '黑名單詞彙 / Blacklist words',
+					description: 'Blacklist words',
 				},
 				debugEach: {
 					type: 'boolean',
 					default: false,
-					description: '逐行除錯模式 / Line-by-line debug mode',
+					description: 'Line-by-line debug mode',
 				},
 			},
 			required: ['text'],
@@ -132,27 +132,27 @@ const TOOLS = [
 	},
 	{
 		name: 'segment_file',
-		description: '從檔案讀取文字進行分詞測試 / Read text from file for segmentation test',
+		description: 'Read text from file for segmentation test',
 		inputSchema: {
 			type: 'object' as const,
 			properties: {
 				file: {
 					type: 'string',
-					description: '要讀取文字的檔案路徑 / File path to read text from',
+					description: 'File path to read text from',
 				},
 				expectedFullFile: {
 					type: 'string',
-					description: '要讀取預期結果的檔案路徑 / File path to read expected result from',
+					description: 'File path to read expected result from',
 				},
 				outputFile: {
 					type: 'string',
-					description: '輸出 JSON 結果的檔案路徑 / File path to write JSON result',
+					description: 'File path to write JSON result',
 				},
 				outputFormat: {
 					type: 'string',
 					enum: ['json', 'text'],
 					default: 'json',
-					description: '輸出格式 / Output format',
+					description: 'Output format',
 				},
 			},
 			required: ['file'],
@@ -209,7 +209,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 				break;
 
 			default:
-				throw new McpError(ErrorCode.MethodNotFound, `未知的工具 / Unknown tool: ${name}`);
+				throw new McpError(ErrorCode.MethodNotFound, `Unknown tool: ${name}`);
 		}
 
 		/** 執行分詞測試 */
@@ -233,7 +233,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
 		throw new McpError(
 			ErrorCode.InternalError,
-			`執行錯誤 / Execution error: ${error instanceof Error ? error.message : String(error)}`
+			`Execution error: ${error instanceof Error ? error.message : String(error)}`
 		);
 	}
 });
@@ -249,10 +249,10 @@ async function main(): Promise<void>
 {
 	const transport = new StdioServerTransport();
 	await server.connect(transport);
-	console.error('dev-segment-cli MCP Server 已啟動 / dev-segment-cli MCP Server started');
+	console.error('dev-segment-cli MCP Server started');
 }
 
 main().catch((error) => {
-	console.error('MCP Server 啟動失敗 / MCP Server failed to start:', error);
+	console.error('MCP Server failed to start:', error);
 	process.exit(1);
 });
