@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-const VERSION = "3.0.2";
+const VERSION = "3.0.3";
 
 exports.version = VERSION;
 exports.default = VERSION;
