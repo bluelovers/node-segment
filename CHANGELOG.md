@@ -3,6 +3,26 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.0.2](https://github.com/bluelovers/ws-segment/compare/novel-segment@3.0.1...novel-segment@3.0.2) (2026-12-30)
+
+
+
+### 📚　Documentation
+
+* **novel-segment:** 移除工具描述中的中文翻譯 ([8d3d5ff](https://github.com/bluelovers/ws-segment/commit/8d3d5ff9bb154f6ce59e8e944b0395f4750f9a71))
+* **readme:** 更新 Rust 版本專案連結 ([53e58f0](https://github.com/bluelovers/ws-segment/commit/53e58f016f3439519547135cd7f2b0de00c9a309))
+
+
+### 🛠　Build System
+
+* update build ([be94d71](https://github.com/bluelovers/ws-segment/commit/be94d713dc8f820c4e3116b57b2f7ec9827d3647))
+
+
+### ♻️　Chores
+
+* sync version ([d839fb0](https://github.com/bluelovers/ws-segment/commit/d839fb0a025fefe38d31b1ce7238d97dccca9055))
+
+
 ## [3.0.1](https://github.com/bluelovers/ws-segment/compare/novel-segment@3.0.0...novel-segment@3.0.1) (2026-12-28)
 
 
