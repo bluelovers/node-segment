@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.0.5](https://github.com/bluelovers/ws-segment/compare/novel-segment@3.0.4...novel-segment@3.0.5) (2026-12-30)
+
+
+
+### ♻️　Chores
+
+* sync version ([dace9ca](https://github.com/bluelovers/ws-segment/commit/dace9cac9214114a1ee9866eb0e546d7a5eae78e))
+
+
 ## [3.0.4](https://github.com/bluelovers/ws-segment/compare/novel-segment@3.0.3...novel-segment@3.0.4) (2026-12-30)
 
 
