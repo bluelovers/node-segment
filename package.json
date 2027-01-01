@@ -131,7 +131,7 @@
     "segment-dict": "^3.0.5",
     "sort-object-keys2": "^3.0.10",
     "ts-enum-util": "4.1.0",
-    "ts-type": "^3.0.24",
+    "ts-type": "^3.0.29",
     "tslib": ">=2",
     "uni-string": "^2.0.10"
   },
